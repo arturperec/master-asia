@@ -255,8 +255,16 @@ stack.addEventListener('scroll', () => {
   const n = sets.reduce((best, _, i) => (Math.abs(spot(i) - stack.scrollLeft) < Math.abs(spot(best) - stack.scrollLeft) ? i : best), 0);
   if (n !== turn) { manual = true; say(n, false); }
 }, { passive: true });
-stack.addEventListener('touchstart', () => { held = true; going = -1; }, { passive: true });
-['touchend', 'touchcancel'].forEach((t) => stack.addEventListener(t, () => { held = false; waited = 0; }, { passive: true }));
+// Even a short swipe turns the set: once the finger has moved 24px sideways, the set it started on no longer pulls back
+let from = 0, startX = 0, rest = 0;
+const settle = () => { clearTimeout(rest); rest = setTimeout(() => { if (held) return; sets.forEach((d) => d.classList.remove('leave')); }, 200); };
+stack.addEventListener('touchstart', (e) => { held = true; going = -1; from = turn; startX = e.touches[0].clientX; }, { passive: true });
+stack.addEventListener('touchmove', (e) => {
+  const dx = e.touches[0].clientX - startX;
+  sets.forEach((d, i) => d.classList.toggle('leave', i === from && Math.abs(dx) > 24 && !!sets[from - Math.sign(dx)] && Math.abs(stack.scrollLeft - spot(from)) > 8));
+}, { passive: true });
+stack.addEventListener('scroll', settle, { passive: true });
+['touchend', 'touchcancel'].forEach((t) => stack.addEventListener(t, () => { held = false; waited = 0; settle(); }, { passive: true }));
 new ResizeObserver(() => slide(turn, 'instant')).observe(stack);
 new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }, { threshold: 0.3 }).observe(voices);
 setInterval(() => {

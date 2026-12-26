@@ -65,7 +65,7 @@ body{margin:0}html.wait body{visibility:hidden}
 /* Touch screens: the sets lie side by side and are swiped; on phones and small tablets they run to the edges of the screen */
 @media (max-width:760px),(pointer:coarse){
 .ma .stack{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.ma .stack::-webkit-scrollbar{display:none}
-.ma .trio{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.ma .trio.off{visibility:visible}.ma .trio figure,.ma .trio.off figure{opacity:1;transition:none}
+.ma .trio{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.ma .trio.leave{scroll-snap-align:none}.ma .trio.off{visibility:visible}.ma .trio figure,.ma .trio.off figure{opacity:1;transition:none}
 @container ma (max-width:1000px){.ma .stack{--e:clamp(20px,5cqw,72px);gap:0;margin-inline:calc(-1*var(--e))}.ma .trio{padding-inline:var(--e)}}
 }
 /* Author's credit: alone in the last row */
