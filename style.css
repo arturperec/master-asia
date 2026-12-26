@@ -62,6 +62,12 @@ body{margin:0}html.wait body{visibility:hidden}
 .ma .picks{display:flex;gap:10px;margin-top:10px}.ma .picks button{width:40px;height:44px;padding:0;background:linear-gradient(#d3cbc7,#d3cbc7) 50%/100% 1px no-repeat;transition:background-size .3s}
 .ma .picks button:hover{background-size:100% 2px}.ma .picks [aria-pressed=true]{background:linear-gradient(var(--lac),var(--lac)) 50%/100% 2px no-repeat}
 @container ma (max-width:760px){.ma .trio{grid-template-columns:minmax(0,1fr);gap:30px;align-content:start}}
+/* Touch screens: the sets lie side by side and are swiped; on phones and small tablets they run to the edges of the screen */
+@media (max-width:760px),(pointer:coarse){
+.ma .stack{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.ma .stack::-webkit-scrollbar{display:none}
+.ma .trio{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.ma .trio.off{visibility:visible}.ma .trio figure,.ma .trio.off figure{opacity:1;transition:none}
+@container ma (max-width:1000px){.ma .stack{--e:clamp(20px,5cqw,72px);gap:0;margin-inline:calc(-1*var(--e))}.ma .trio{padding-inline:var(--e)}}
+}
 /* Author's credit: alone in the last row */
 .ma .maker{margin-top:32px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;line-height:44px;text-align:right;color:rgba(255,255,255,.74)}
 .ma .maker a{display:inline-block;color:#fff;text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .2s}.ma .maker a:hover{text-decoration-color:currentColor}

@@ -229,10 +229,17 @@ REVIEWS.forEach((r, i) => {
   by.append(span(`${r.name}, ${r.town}`));
   f.append(q, by); sets[sets.length - 1].append(f);
 });
-$('.stack').append(...sets);
-let turn = 0, seen = false, manual = false;
-const say = (n) => {
-  turn = n;
+const stack = $('.stack'); stack.append(...sets);
+// On phones and tablets the sets lie side by side and are swiped; elsewhere they fade in one place (same query in style.css)
+const swipe = matchMedia('(max-width: 760px), (pointer: coarse)');
+const spot = (i) => sets[i].offsetLeft - sets[0].offsetLeft;
+let turn = 0, seen = false, manual = false, held = false, going = -1, waited = 0;
+const slide = (n, behavior) => {
+  if (!swipe.matches || Math.abs(stack.scrollLeft - spot(n)) < 2) return;
+  going = behavior === 'smooth' ? n : -1; stack.scrollTo({ left: spot(n), behavior });
+};
+const say = (n, slides = true) => {
+  turn = n; if (slides) slide(n, still.matches ? 'instant' : 'smooth');
   sets.forEach((d, i) => { d.classList.toggle('off', i !== n); d.setAttribute('aria-hidden', i !== n); });
   [...picks.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
 };
@@ -242,10 +249,18 @@ if (sets.length > 1) picks.append(...sets.map((d, i) => {
   b.addEventListener('click', () => { manual = true; say(i); }); return b;
 }));
 say(0);
+stack.addEventListener('scroll', () => {
+  if (!swipe.matches) return;
+  if (going >= 0) { if (Math.abs(stack.scrollLeft - spot(going)) < 2) going = -1; return; }
+  const n = sets.reduce((best, _, i) => (Math.abs(spot(i) - stack.scrollLeft) < Math.abs(spot(best) - stack.scrollLeft) ? i : best), 0);
+  if (n !== turn) { manual = true; say(n, false); }
+}, { passive: true });
+stack.addEventListener('touchstart', () => { held = true; going = -1; }, { passive: true });
+['touchend', 'touchcancel'].forEach((t) => stack.addEventListener(t, () => { held = false; waited = 0; }, { passive: true }));
+new ResizeObserver(() => slide(turn, 'instant')).observe(stack);
 new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }, { threshold: 0.3 }).observe(voices);
-let waited = 0;
 setInterval(() => {
-  if (sets.length < 2 || manual || !seen || document.hidden || still.matches) return;
+  if (sets.length < 2 || manual || held || !seen || document.hidden || still.matches) return;
   if (++waited >= 7) { waited = 0; say((turn + 1) % sets.length); }
 }, 1000);
 
