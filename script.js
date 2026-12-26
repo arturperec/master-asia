@@ -122,44 +122,15 @@ const MENU = {
   {"name":"Pojemnik","desc":"Opakowanie na wynos","price":2},
   {"name":"Surówka","desc":"Świeża surówka","price":5}]
 };
-const $ = (s) => document.querySelector(s), page = $('.ma'), status = $('[role=status]');
+const $ = (s) => document.querySelector(s), page = $('.ma');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Loading placeholders, only while something is really loading.
-// To look at them: loading.html holds them, index.html?view=demo plays them once, ?view=ready skips them.
-const view = new URLSearchParams(location.search).get('view');
-const stage = (n) => {
-  page.classList.toggle('L', n < 1); page.classList.toggle('P', n < 2);
-  page.setAttribute('aria-busy', n < 2); status.textContent = n < 1 ? tr('Wczytujemy stronę…') : '';
-};
-const unhide = () => { clearTimeout(MA.hold); page.classList.remove('hold'); };
-clearTimeout(MA.rescue);
-if (view === 'loading') { stage(0); unhide(); }
-else if (view === 'demo') { stage(0); unhide(); setTimeout(() => stage(1), 1700); setTimeout(() => stage(2), 2300); }
-else {
-  // each photo keeps its own placeholder until that photo has arrived
-  page.querySelectorAll('.pl img, .sq img, .night img, .brk img, .logo img').forEach((im) => {
-    if (im.complete) return;
-    const box = im.closest('.pl, .sq, .night, .brk, .logo'), done = () => box.classList.remove('wait');
-    box.classList.add('wait'); im.addEventListener('load', done); im.addEventListener('error', done);
-  });
-  const show = () => {
-    if (!page.classList.contains('hold')) { stage(2); return; }
-    page.classList.add('now'); stage(2); unhide(); page.offsetWidth;
-    requestAnimationFrame(() => page.classList.remove('now'));
-  };
-  const fonts = view === 'ready' ? 0 : Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]);
-  // once seen, the placeholders stay at least half a second, so they never blink
-  Promise.resolve(fonts).then(() => setTimeout(show, MA.shown ? Math.max(0, 500 - (performance.now() - MA.shown)) : 0));
-}
-
-// Menu categories: old rows fade out, height glides, new rows dissolve in from their placeholders
+// Menu categories: old rows fade out, height glides, new rows fade in
 const rows = $('.rows'), panel = rows.parentNode, cats = [...document.querySelectorAll('.cat')];
 cats.forEach((c) => { c.dataset.key = c.textContent.trim(); }); // the Polish name is the key to MENU
 const span = (text, css) => { const s = document.createElement('span'); s.className = 't'; s.textContent = text; if (css) s.style.cssText = css; return s; };
-const row = (r, i) => {
+const row = (r) => {
   const li = document.createElement('li'), d = document.createElement('div'), p = document.createElement('span');
-  li.style.setProperty('--d', Math.min(i * 22, 240) + 'ms');
   d.append(span(r.name, 'font-weight:500'), document.createElement('br'), span(r.desc, 'font-size:15px;color:var(--mute)'));
   p.style.cssText = 'white-space:nowrap;font-variant-numeric:tabular-nums'; p.append(span(r.price + '\u00a0zł'));
   li.append(d, p); return li;
@@ -171,19 +142,16 @@ cats.forEach((c) => c.addEventListener('click', () => {
   const name = c.dataset.key;
   cats.forEach((x) => x.setAttribute('aria-pressed', x === c));
   timers.forEach(clearTimeout); timers = [];
-  panel.setAttribute('aria-busy', true); status.textContent = tr('Wczytujemy dania…');
   rows.style.height = rows.offsetHeight + 'px';
   rows.classList.add('out');
   later(() => {
     panel.querySelector('h3').textContent = name; localize(panel.querySelector('h3').parentNode);
-    panel.classList.add('L');
     rows.replaceChildren(...MENU[name].map(row)); localize(rows);
     const from = rows.offsetHeight;
     rows.style.height = 'auto'; const to = rows.offsetHeight;
     rows.style.height = from + 'px'; rows.offsetHeight;
     rows.style.height = to + 'px'; rows.classList.remove('out');
   }, 200);
-  later(() => { panel.classList.remove('L'); panel.setAttribute('aria-busy', false); status.textContent = ''; }, 620);
   later(() => { rows.style.height = ''; }, 900);
 }));
 
@@ -277,7 +245,7 @@ say(0);
 new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }, { threshold: 0.3 }).observe(voices);
 let waited = 0;
 setInterval(() => {
-  if (sets.length < 2 || manual || !seen || document.hidden || still.matches || page.classList.contains('L')) return;
+  if (sets.length < 2 || manual || !seen || document.hidden || still.matches) return;
   if (++waited >= 7) { waited = 0; say((turn + 1) % sets.length); }
 }, 1000);
 
@@ -335,7 +303,7 @@ const setLang = (to) => {
   rows.style.height = ''; ends();
   if (current) scrollBy({ top: current.getBoundingClientRect().top - at, behavior: 'instant' });
   requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
-  mark(); show(current, false);
+  mark(); show(current, false); root.classList.remove('wait');
 };
 // Hovering opens the list and leaving closes it. A click (or tap, or Enter) keeps it open until the next click,
 // a click elsewhere, Escape or a choice.

@@ -6,30 +6,33 @@
 <title>Master Asia, kuchnia wietnamska, tajska i chińska</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#7a1013">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/icon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/TenorSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/TenorSans-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BeVietnamPro-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<script>
+// English and German: wait for the translation, so the Polish text never flashes first
+(function (root) {
+  var to = new URLSearchParams(location.search).get('lang');
+  try { to = to || localStorage.getItem('lang'); } catch (e) {}
+  if (to !== 'en' && to !== 'de') return;
+  root.classList.add('wait'); setTimeout(function () { root.classList.remove('wait'); }, 3000);
+})(document.documentElement);
+</script>
 </head>
 <body>
-<div class="ma" id="top" aria-busy="true">
-<script>
-// Placeholders are ready at once but stay unseen for the first 300 ms, so a fast connection never shows them
-(function (ma) {
-  ma.classList.add('L', 'P', 'hold');
-  window.MA = { shown: 0 };
-  MA.hold = setTimeout(function () { ma.classList.remove('hold'); MA.shown = performance.now(); }, 300);
-  MA.rescue = setTimeout(function () { ma.classList.remove('L', 'P', 'hold'); }, 12000);
-})(document.currentScript.parentNode);
-</script>
-<p class="vh" role="status"></p>
-<div class="sweep" aria-hidden="true"></div>
-
-
+<div class="ma" id="top">
 
 <header class="bar">
 <div class="red strip">
 <div class="w nav">
 <i class="ink" aria-hidden="true"></i>
-<a class="logo" href="#top" aria-label="Master Asia, strona główna" style="width: 74px"><img src="img/logo.png" alt="Master Asia" width="568" height="600"></a>
+<a class="logo" href="#top" aria-label="Master Asia, strona główna" style="width: 74px"><img src="img/logo.webp" alt="Master Asia" width="568" height="600"></a>
 <span class="here" aria-hidden="true"></span>
 <a class="n" href="#menu"><span class="t">Menu</span></a><a class="n" href="#o-nas"><span class="t">O nas</span></a><a class="n" href="#opinie"><span class="t">Opinie</span></a><a class="n" href="#restauracje"><span class="t">Restauracje</span></a>
 <div class="lang" data-own>
@@ -54,9 +57,9 @@
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px"><a class="btn f" href="#menu"><span class="t">Zobacz menu</span></a><a class="btn" href="#restauracje"><span class="t">Zarezerwuj stolik</span></a></div>
 </div>
 <div class="table" style="position: relative; display: flow-root; margin-top: clamp(36px, 3.4cqw, 56px)">
-<div class="pl side" style="position: absolute; width: 45cqw; left: -20cqw; top: -4cqw"><img src="img/padthai.webp" alt="Pad thai z kurczakiem" width="1038" height="620"><i></i></div>
-<div class="pl side" style="position: absolute; width: 40cqw; right: -16cqw; top: -6cqw"><img src="img/wonton.webp" alt="Zupa won ton" width="859" height="550"><i></i></div>
-<div class="pl mid" style="width: min(60cqw, 1020px); margin: 0 auto calc(-1 * min(14cqw, 200px)); left: 0"><img src="img/krewetki.webp" alt="Makaron chiński z krewetkami" width="1023" height="610"><i></i></div>
+<div class="pl side" style="position: absolute; width: 45cqw; left: -20cqw; top: -4cqw"><img src="img/padthai.webp" alt="Pad thai z kurczakiem" width="1038" height="620"></div>
+<div class="pl side" style="position: absolute; width: 40cqw; right: -16cqw; top: -6cqw"><img src="img/wonton.webp" alt="Zupa won ton" width="859" height="550"></div>
+<div class="pl mid" style="width: min(60cqw, 1020px); margin: 0 auto calc(-1 * min(14cqw, 200px)); left: 0"><img src="img/krewetki.webp" fetchpriority="high" alt="Makaron chiński z krewetkami" width="1023" height="610"></div>
 </div>
 </section>
 
@@ -67,31 +70,31 @@
 </div>
 <ul class="rail" tabindex="0" aria-label="Zdjęcia dań">
 
-<li><div class="pl"><img src="img/udon.webp" alt="Udon z wieprzowiną" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/udon.webp" alt="Udon z wieprzowiną" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Udon z wieprzowiną</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">38&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/ryz.webp" alt="Ryż smażony z kurczakiem" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/ryz.webp" alt="Ryż smażony z kurczakiem" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Ryż smażony z kurczakiem</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">38&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/wolowina.webp" alt="Makaron chiński z wołowiną" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/wolowina.webp" alt="Makaron chiński z wołowiną" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z wołowiną</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">45&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/kurczak.webp" alt="Makaron chiński z kurczakiem" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/kurczak.webp" alt="Makaron chiński z kurczakiem" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z kurczakiem</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">36&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/wonton.webp" alt="Won ton" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/wonton.webp" alt="Won ton" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Won ton</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">20&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/sajgonki.webp" alt="Sajgonki, 3 sztuki" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/sajgonki.webp" alt="Sajgonki, 3 sztuki" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Sajgonki, 3 sztuki</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">21&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/padthai.webp" alt="Pad thai z kurczakiem" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/padthai.webp" alt="Pad thai z kurczakiem" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Pad thai z kurczakiem</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">37&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/krewetki.webp" alt="Makaron chiński z krewetkami" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/krewetki.webp" alt="Makaron chiński z krewetkami" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z krewetkami</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">43&nbsp;zł</span></span></div></li>
 
-<li><div class="pl"><img src="img/wieprzowina.webp" alt="Makaron chiński z wieprzowiną" width="1040" height="620"><i></i></div>
+<li><div class="pl"><img src="img/wieprzowina.webp" alt="Makaron chiński z wieprzowiną" width="1040" height="620"></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z wieprzowiną</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">36&nbsp;zł</span></span></div></li>
 
 </ul>
@@ -104,7 +107,7 @@
 <div class="cats" role="group" aria-label="Kategorie dań">
 <button class="cat" aria-pressed="true"><span class="t">Zupy</span></button><button class="cat" aria-pressed="false"><span class="t">Makarony chińskie</span></button><button class="cat" aria-pressed="false"><span class="t">Makarony sojowe</span></button><button class="cat" aria-pressed="false"><span class="t">Makaron udon</span></button><button class="cat" aria-pressed="false"><span class="t">Makaron pad thai</span></button><button class="cat" aria-pressed="false"><span class="t">Box</span></button><button class="cat" aria-pressed="false"><span class="t">Dania z wieprzowiny</span></button><button class="cat" aria-pressed="false"><span class="t">Żeberka</span></button><button class="cat" aria-pressed="false"><span class="t">Dania z drobiu</span></button><button class="cat" aria-pressed="false"><span class="t">Dania z wołowiny</span></button><button class="cat" aria-pressed="false"><span class="t">Kaczka</span></button><button class="cat" aria-pressed="false"><span class="t">Ryż smażony</span></button><button class="cat" aria-pressed="false"><span class="t">Krewetki</span></button><button class="cat" aria-pressed="false"><span class="t">Dorsz</span></button><button class="cat" aria-pressed="false"><span class="t">Przystawki</span></button><button class="cat" aria-pressed="false"><span class="t">Desery</span></button><button class="cat" aria-pressed="false"><span class="t">Dodatki</span></button>
 </div>
-<div class="" aria-busy="false">
+<div>
 <h3 class="vh">Zupy</h3>
 <ul class="rows">
 <li><div><span class="t" style="font-weight: 500">Pho z kurczakiem</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Bulion, makaron ryżowy, zioła</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">16&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Pho z wołowiną</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Bulion wołowy, makaron ryżowy, zioła</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Pho z kaczką</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Bulion, kaczka, makaron ryżowy</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Won Ton</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Pierożki w aromatycznym bulionie</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Zupa słodko-pikantna</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Klasyk kuchni chińskiej</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Zupa tajska z kurczakiem</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Mleko kokosowe, trawa cytrynowa</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">23&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Zupa tajska z krewetkami</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Mleko kokosowe, krewetki</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">25&nbsp;zł</span></span></li>
@@ -122,7 +125,7 @@
 <p style="margin-top: 28px; max-width: 500px; color: #d2cdca"><span class="t">Zmieniamy nazwę, ale nie kucharzy ani receptur. Od 2021&nbsp;roku kucharze z&nbsp;Wietnamu gotują u&nbsp;nas aromatyczne buliony, kaczkę, krewetki i&nbsp;klasyki z&nbsp;woka.</span></p>
 </div>
 </div>
-<div class="night" style="pointer-events: none"><img src="img/bowl-dark.webp" alt="Zupa won ton w czarnej misce" width="1066" height="870" style="transition: opacity .8s"><i></i></div>
+<div class="night" style="pointer-events: none"><img src="img/bowl-dark.webp" alt="Zupa won ton w czarnej misce" width="1066" height="870"></div>
 </section>
 
 <section style="overflow: hidden; padding: clamp(80px, 10cqw, 150px) 0">
@@ -132,7 +135,7 @@
 <p style="margin-top: 28px; max-width: 480px"><span class="t">Box na wynos z&nbsp;makaronem, ryżem albo sajgonką kosztuje 28&nbsp;zł. Na miejscu czekają też dania wegetariańskie, duży wybór herbat, kawa, piwo i&nbsp;wino.</span></p>
 <div style="display: flex; margin-top: 34px"><a class="btn f" href="#restauracje"><span class="t">Zamów telefonicznie</span></a></div>
 </div>
-<div class="pl" style="width: 134%"><img src="img/sajgonki.webp" alt="Trzy sajgonki z sosem słodko-kwaśnym" width="1005" height="590"><i></i></div>
+<div class="pl" style="width: 134%"><img src="img/sajgonki.webp" alt="Trzy sajgonki z sosem słodko-kwaśnym" width="1005" height="590"></div>
 </div>
 </section>
 
@@ -208,7 +211,7 @@
 <p lang="vi" data-own style="font: 300 clamp(46px, 8.6cqw, 132px)/1.12 'Be Vietnam Pro', sans-serif; letter-spacing: -.045em"><span class="t">Chúc ngon miệng</span></p>
 <p style="margin-top: 14px; font-size: 20px"><span class="t">Po wietnamsku: smacznego.</span></p>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 40px; margin-top: clamp(64px, 8cqw, 120px); font-size: 16px">
-<div class="logo" style="width: 96px"><img src="img/logo.png" alt="Master Asia" width="568" height="600"></div>
+<div class="logo" style="width: 96px"><img src="img/logo.webp" alt="Master Asia" width="568" height="600"></div>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 32px; line-height: 44px"><a class="link" href="#menu"><span class="t">Menu</span></a><a class="link" href="#restauracje"><span class="t">Restauracje</span></a><a class="link" href="https://www.facebook.com/podlipaWietnam/"><span class="t">Facebook</span></a><a class="link" href="https://www.instagram.com/masterasia_mysliborz/"><span class="t">Instagram</span></a></div>
 <p style="line-height: 44px"><span class="t">© 2026 Master Asia, dawniej „Pod Lipą”</span></p>
 </div>

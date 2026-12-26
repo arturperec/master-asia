@@ -23,7 +23,6 @@ const EN = {
   'Wyznacz trasę': 'Get directions', 'Nowości na Instagramie': 'News on Instagram',
   'Po wietnamsku: smacznego.': 'Vietnamese for “enjoy your meal”.',
   '© 2026 Master Asia, dawniej „Pod Lipą”': '© 2026 Master Asia, formerly “Pod Lipą”', 'Twórca strony:': 'Website by:',
-  'Wczytujemy stronę…': 'Loading the page…', 'Wczytujemy dania…': 'Loading dishes…',
   // photos
   'Zupa won ton': 'Won ton soup', 'Udon z wieprzowiną': 'Udon with pork', 'Ryż smażony z kurczakiem': 'Fried rice with chicken',
   'Makaron chiński z wołowiną': 'Chinese noodles with beef', 'Makaron chiński z kurczakiem': 'Chinese noodles with chicken',
@@ -103,7 +102,6 @@ const DE = {
   'Wyznacz trasę': 'Route planen', 'Nowości na Instagramie': 'Neues auf Instagram',
   'Po wietnamsku: smacznego.': 'Vietnamesisch für „Guten Appetit“.',
   '© 2026 Master Asia, dawniej „Pod Lipą”': '© 2026 Master Asia, früher „Pod Lipą“', 'Twórca strony:': 'Website von:',
-  'Wczytujemy stronę…': 'Die Seite wird geladen…', 'Wczytujemy dania…': 'Gerichte werden geladen…',
   // photos
   'Zupa won ton': 'Wan-Tan-Suppe', 'Udon z wieprzowiną': 'Udon mit Schweinefleisch', 'Ryż smażony z kurczakiem': 'Gebratener Reis mit Hähnchen',
   'Makaron chiński z wołowiną': 'Chinesische Nudeln mit Rindfleisch', 'Makaron chiński z kurczakiem': 'Chinesische Nudeln mit Hähnchen',
