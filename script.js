@@ -1,34 +1,45 @@
-// The film on the first screen. It starts by itself; when the guest prefers less motion, saves data or the browser refuses, the still picture stays with a play button
+// The film on the first screen starts by itself, also with reduced motion (the owner of the page decided so; there is a pause button).
+// Only data saver or a very slow connection keep the still picture with a play button
 (() => {
   const film = $('.film'), v = film.querySelector('video'), hold = film.querySelector('.hold'), net = navigator.connection || {};
-  let seen = true, held = still.matches || net.saveData || /2g/.test(net.effectiveType || '');
-  let wait = 0;
-  const face = (off = v.paused) => {
+  const clip = innerWidth > 760 ? 'video/hero.mp4' : 'video/hero-s.mp4';
+  let seen = true, held = net.saveData || /2g/.test(net.effectiveType || ''), wait = 0, moving = null;
+  const live = () => film.classList.contains('live');
+  const face = (off) => {
     if (film.classList.contains('held') === off && !hold.hidden) return;
     film.classList.toggle('held', off); hold.hidden = false;
     hold.setAttribute('aria-label', off ? 'Odtwórz film' : 'Zatrzymaj film'); originals.delete(hold); localize(film);
   };
+  // the phone refuses to start a film: Safari can show the same file as a moving picture, others get the play button
+  const picture = () => {
+    if (moving || held || live()) return;
+    moving = new Image(); moving.alt = ''; moving.className = 'moving';
+    moving.onload = () => { if (moving && !held && !live()) { v.before(moving); face(false); } };
+    moving.onerror = () => { moving = null; if (!live()) face(true); };
+    moving.src = clip;
+  };
+  const calm = () => { if (moving) { moving.remove(); moving = null; } };
   const go = () => {
     if (held || !seen || document.hidden) { v.pause(); return; }
-    if (!v.src) v.src = innerWidth > 760 ? 'video/hero.mp4' : 'video/hero-s.mp4';
-    const p = v.play(); if (p) p.catch(() => face());
-    // neither started nor refused: offer the button
-    clearTimeout(wait); wait = setTimeout(() => { if (seen && !held && !document.hidden && !film.classList.contains('live')) face(true); }, 3000);
+    if (moving) return;
+    if (!v.src) v.src = clip;
+    const p = v.play(); if (p) p.catch((e) => { if (e.name === 'NotAllowedError') picture(); });
+    // neither started nor refused for a long time
+    clearTimeout(wait); if (!live()) wait = setTimeout(() => { if (seen && !held && !document.hidden && !live()) { picture(); face(true); } }, 5000);
   };
   v.muted = true; v.defaultMuted = true;
-  v.addEventListener('playing', () => { film.classList.add('live'); face(); });
+  v.addEventListener('playing', () => { film.classList.add('live'); calm(); face(false); });
   hold.addEventListener('click', () => {
-    const start = film.classList.contains('held'); held = !start;
+    const start = film.classList.contains('held'); held = !start; calm();
     if (start && v.src && v.readyState < 3) v.load();
     go(); face(!start);
   });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(film);
   document.addEventListener('visibilitychange', go); addEventListener('pageshow', go);
-  still.addEventListener('change', () => { held = still.matches; go(); face(); });
-  // refused at first (some phones do): the first touch anywhere is enough
-  const touch = (e) => { if (!held && (v.paused || !film.classList.contains('live')) && !hold.contains(e.target)) go(); };
+  // the first touch anywhere is a permission too
+  const touch = (e) => { if (!held && v.paused && !hold.contains(e.target)) go(); };
   ['touchend', 'click'].forEach((n) => addEventListener(n, touch, { passive: true }));
-  if (held) face(); else go();
+  if (held) face(true); else go();
 })();
 
 // The chosen restaurant decides about the menu, prices, hours and the way of ordering
