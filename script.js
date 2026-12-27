@@ -1,44 +1,78 @@
+// The page's own player for phones that refuse to start a film: it unpacks the same file and draws it frame by frame, which needs no permission
+const drawer = (clip, shown) => {
+  const c = make('canvas'), ctx = c.getContext('2d'); let info, data, dec, frames = [], i = 0, round = 0, clock = 0, prev = 0, run = false, tries = 0;
+  const open = () => {
+    frames.forEach((f) => f.close()); frames = []; i = 0; round = Math.ceil(clock / info.long);  clock = round * info.long;
+    dec = new VideoDecoder({ output: (f) => frames.push(f), error: () => { dec = null; if (tries++ < 5) setTimeout(open, 300); } });
+    dec.configure({ codec: info.codec, codedWidth: info.w, codedHeight: info.h, description: Uint8Array.from(atob(info.head), (x) => x.charCodeAt(0)) });
+  };
+  const tick = (now) => {
+    if (!run) return; requestAnimationFrame(tick);
+    if (!dec || dec.state !== 'configured') return;
+    if (frames.length) clock += Math.min(now - prev, 60) * 1000; prev = now;
+    let f; while (frames.length && frames[0].timestamp <= clock) { if (f) f.close(); f = frames.shift(); }
+    if (f) { ctx.drawImage(f, 0, 0, c.width, c.height); f.close(); if (!c.isConnected) shown(c); }
+    while (frames.length + dec.decodeQueueSize < 8) {
+      const [at, size, time, key] = info.frames[i];
+      dec.decode(new EncodedVideoChunk({ type: key ? 'key' : 'delta', timestamp: round * info.long + time, data: new Uint8Array(data, at, size) }));
+      if (++i === info.frames.length) { i = 0; round++; }
+      if (dec.decodeQueueSize > 7) break;
+    }
+  };
+  return {
+    load: async () => {
+      if (!window.VideoDecoder) throw new Error('no decoder');
+      [info, data] = await Promise.all([fetch(clip.replace('.mp4', '.json')).then((r) => r.json()), fetch(clip).then((r) => r.arrayBuffer())]);
+      c.width = info.w; c.height = info.h; open();
+    },
+    play: () => { if (!run && info) { run = true; prev = performance.now(); requestAnimationFrame(tick); } },
+    pause: () => { run = false; },
+  };
+};
+
 // The film on the first screen starts by itself, also with reduced motion (the owner of the page decided so; there is a pause button).
 // Only data saver or a very slow connection keep the still picture with a play button
 (() => {
   const film = $('.film'), v = film.querySelector('video'), hold = film.querySelector('.hold'), net = navigator.connection || {};
   const clip = innerWidth > 760 ? 'video/hero.mp4' : 'video/hero-s.mp4';
-  let seen = true, held = net.saveData || /2g/.test(net.effectiveType || ''), wait = 0, moving = null;
-  const live = () => film.classList.contains('live');
+  let seen = true, held = net.saveData || /2g/.test(net.effectiveType || ''), mode = 'film', last = 0, stuck = 0;
   const face = (off) => {
     if (film.classList.contains('held') === off && !hold.hidden) return;
     film.classList.toggle('held', off); hold.hidden = false;
     hold.setAttribute('aria-label', off ? 'Odtwórz film' : 'Zatrzymaj film'); originals.delete(hold); localize(film);
   };
-  // the phone refuses to start a film: Safari can show the same file as a moving picture, others get the play button
-  const picture = () => {
-    if (moving || held || live()) return;
-    moving = new Image(); moving.alt = ''; moving.className = 'moving';
-    moving.onload = () => { if (moving && !held && !live()) { v.before(moving); face(false); } };
-    moving.onerror = () => { moving = null; if (!live()) face(true); };
-    moving.src = clip;
+  const own = drawer(clip, (c) => { film.classList.remove('live'); v.before(c); face(held); });
+  // older phones without a decoder: Safari can show the same file as a moving picture
+  const moving = new Image(); moving.alt = '';
+  moving.onload = () => { if (!held) v.before(moving); face(held); };
+  moving.onerror = () => face(true);
+  const swap = () => {
+    if (mode !== 'film') return;
+    mode = 'loading'; v.pause();
+    own.load().then(() => { mode = 'own'; go(); }, () => { mode = 'picture'; go(); });
   };
-  const calm = () => { if (moving) { moving.remove(); moving = null; } };
   const go = () => {
-    if (held || !seen || document.hidden) { v.pause(); return; }
-    if (moving) return;
+    const on = seen && !held && !document.hidden;
+    if (mode === 'own') { if (on) own.play(); else own.pause(); return; }
+    if (mode === 'picture') { if (held) moving.remove(); else if (!moving.src) moving.src = clip; else if (moving.complete) v.before(moving); return; }
+    if (mode === 'loading') return;
+    if (!on) { v.pause(); return; }
     if (!v.src) v.src = clip;
-    const p = v.play(); if (p) p.catch((e) => { if (e.name === 'NotAllowedError') picture(); });
-    // neither started nor refused for a long time: try the moving picture. The play button never comes up by itself while something can still start
-    clearTimeout(wait); if (!live()) wait = setTimeout(() => { if (seen && !held && !document.hidden && !live()) picture(); }, 5000);
+    const p = v.play(); if (p) p.catch((e) => { if (e.name === 'NotAllowedError') swap(); });
   };
   v.muted = true; v.defaultMuted = true;
-  v.addEventListener('playing', () => { film.classList.add('live'); calm(); face(false); });
-  hold.addEventListener('click', () => {
-    const start = film.classList.contains('held'); held = !start; calm();
-    if (start && v.src && v.readyState < 3) v.load();
-    go(); face(!start);
-  });
+  v.addEventListener('playing', () => { if (mode === 'film') { film.classList.add('live'); face(false); } });
+  // is it really moving? If not, the page draws it
+  setInterval(() => {
+    if (mode !== 'film') return;
+    if (!seen || held || document.hidden || v.currentTime !== last) { last = v.currentTime; stuck = 0; return; }
+    if (++stuck >= (v.readyState > 2 || film.classList.contains('live') ? 3 : 10)) swap();
+  }, 500);
+  hold.addEventListener('click', () => { held = !film.classList.contains('held'); go(); face(held); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(film);
   document.addEventListener('visibilitychange', go); addEventListener('pageshow', go);
   // the first touch anywhere is a permission too
-  const touch = (e) => { if (!held && v.paused && !hold.contains(e.target)) go(); };
-  ['touchend', 'click'].forEach((n) => addEventListener(n, touch, { passive: true }));
+  ['touchend', 'click'].forEach((n) => addEventListener(n, (e) => { if (mode === 'film' && !held && v.paused && !hold.contains(e.target)) go(); }, { passive: true }));
   if (held) face(true); else go();
 })();
 
