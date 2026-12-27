@@ -4,7 +4,7 @@
 const ONLINE = ['BLIK', 'BLIK Płacę Później', 'Google Pay', 'Karta płatnicza', 'Szybki przelew', 'PayPo, zapłać później'];
 const AT_DOOR = ['Gotówka', 'Karta przy odbiorze'];
 const SHOPS = {
-  mysliborz: { min: 30, fee: 10, free: 0, bag: 1, tip: true, eta: '30–45', pay: ONLINE },
+  mysliborz: { min: 30, fee: 10, free: 0, bag: 1, tip: true, eta: '30-45', pay: ONLINE },
   chojna: { min: 40, fee: 20, free: 150, bag: 0, tip: false, pay: [...ONLINE, ...AT_DOOR] },
 };
 const BOX = 2, NO_BOX = ['Dodatki', 'Napoje'], PER_BAG = 4; // a box for every dish, a paper bag for every four
@@ -46,7 +46,7 @@ const sums = () => {
 };
 
 // Opening hours for orders. Outside them the guest can still order for the next open day.
-const hoursOn = (d) => (CLOSED.includes(iso(d)) ? null : TOWNS[host].drive[(d.getDay() + 6) % 7].split('–').map(mins));
+const hoursOn = (d) => (CLOSED.includes(iso(d)) ? null : TOWNS[host].drive[(d.getDay() + 6) % 7].split('-').map(mins));
 const minute = now.getHours() * 60 + now.getMinutes();
 const plan = () => {
   for (let i = 0; i < 14; i++) {
@@ -150,7 +150,7 @@ const tips = () => {
   [...box.children].forEach((l) => l.lastChild.replaceChildren(...text(+l.firstChild.value)));
 };
 const timesOf = () => {
-  const p = plan(), w = say(), span2 = `${clock(p.open)}–${clock(p.close)}`;
+  const p = plan(), w = say(), span2 = `${clock(p.open)}-${clock(p.close)}`;
   if (when === 'asap' ? !p.asap : !p.all.includes(when)) when = p.asap ? 'asap' : null;
   $('#day').textContent = [p.asap ? w.hours(span2) : w.from(low(dayName(p)), span2), p.asap && mode === 'delivery' && SHOPS[host].eta ? w.eta(SHOPS[host].eta) : ''].join(' ').trim();
   $('.slots').replaceChildren(...(p.asap ? [radio('when', 'asap', when === 'asap', 'cell soon', w.asap)] : []), ...p.all.map((m) => radio('when', m, m === when, 'cell', clock(m))));

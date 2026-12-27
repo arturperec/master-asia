@@ -4,7 +4,7 @@ const LAST = 120, MONTHS = 12; // minutes before closing, months ahead
 
 const slots = (where, d) => {
   if (d < start || CLOSED.includes(iso(d))) return [];
-  const [open, close] = TOWNS[where].open[(d.getDay() + 6) % 7].split('–').map(mins), all = [];
+  const [open, close] = TOWNS[where].open[(d.getDay() + 6) % 7].split('-').map(mins), all = [];
   for (let m = open; m <= close - LAST; m += 15) if (iso(d) !== iso(start) || m > now.getHours() * 60 + now.getMinutes()) all.push(m);
   return all;
 };

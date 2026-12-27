@@ -158,7 +158,7 @@ const SHOP = 'https://www.masterasia.pl/restauracja/', BOOK = 'https://www.maste
 const TOWNS = {
   debno: {
     name: 'Dębno', online: false, price: 2, tel: '785 348 805',
-    open: ['11:00–21:00', '11:00–21:00', '11:00–21:00', '11:00–21:00', '11:00–21:00', '11:00–22:00', '11:00–21:00'],
+    open: ['11:00-21:00', '11:00-21:00', '11:00-21:00', '11:00-21:00', '11:00-21:00', '11:00-22:00', '11:00-21:00'],
     lead: 'W Dębnie zamówisz przez telefon albo na miejscu.',
     order: 'Zadzwoń do Dębna',
     facts: [['Czynne dziś', 'open'], ['Box na wynos', '28 zł'], ['Telefon', '785 348 805']],
@@ -166,8 +166,8 @@ const TOWNS = {
   },
   mysliborz: {
     name: 'Myślibórz', online: true, price: 3, tel: '602 744 733', shop: SHOP + 'master-asia-mysliborz',
-    open: ['11:00–20:00', '11:00–21:00', '11:00–21:00', '11:00–21:00', '11:00–22:00', '11:00–22:00', '11:00–21:00'],
-    drive: ['11:00–19:45', '11:00–20:30', '11:00–20:30', '11:00–20:30', '11:00–21:30', '11:00–21:45', '11:00–20:30'],
+    open: ['11:00-20:00', '11:00-21:00', '11:00-21:00', '11:00-21:00', '11:00-22:00', '11:00-22:00', '11:00-21:00'],
+    drive: ['11:00-19:45', '11:00-20:30', '11:00-20:30', '11:00-20:30', '11:00-21:30', '11:00-21:45', '11:00-20:30'],
     lead: 'W Myśliborzu zamówisz przez internet i\u00a0zapłacisz szybkim przelewem. Dowozimy też do Klicka i\u00a0Zgody.',
     order: 'Zamów online w Myśliborzu',
     facts: [['Dowozimy dziś', 'drive'], ['Zamówienie', 'od 30 zł'], ['Koszt dostawy', 'do 10 zł']],
@@ -175,8 +175,8 @@ const TOWNS = {
   },
   chojna: {
     name: 'Chojna', online: true, price: 3, tel: '661 294 148', shop: SHOP + 'master-asia-chojna',
-    open: ['11:00–20:00', '11:00–21:00', '11:00–21:00', '11:00–21:00', '11:00–21:00', '11:00–22:00', '11:00–21:00'],
-    drive: ['11:00–19:30', '11:00–20:30', '11:00–20:30', '11:00–20:30', '11:00–20:30', '11:00–21:30', '11:00–20:30'],
+    open: ['11:00-20:00', '11:00-21:00', '11:00-21:00', '11:00-21:00', '11:00-21:00', '11:00-22:00', '11:00-21:00'],
+    drive: ['11:00-19:30', '11:00-20:30', '11:00-20:30', '11:00-20:30', '11:00-20:30', '11:00-21:30', '11:00-20:30'],
     lead: 'W Chojnie zamówisz przez internet. Zapłacisz szybkim przelewem, a przy odbiorze gotówką lub kartą.',
     order: 'Zamów online w Chojnie',
     facts: [['Dowozimy dziś', 'drive'], ['Zamówienie', 'od 40 zł'], ['Koszt dostawy', 'do 20 zł']],

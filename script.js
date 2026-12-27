@@ -24,8 +24,8 @@
     if (moving) return;
     if (!v.src) v.src = clip;
     const p = v.play(); if (p) p.catch((e) => { if (e.name === 'NotAllowedError') picture(); });
-    // neither started nor refused for a long time
-    clearTimeout(wait); if (!live()) wait = setTimeout(() => { if (seen && !held && !document.hidden && !live()) { picture(); face(true); } }, 5000);
+    // neither started nor refused for a long time: try the moving picture. The play button never comes up by itself while something can still start
+    clearTimeout(wait); if (!live()) wait = setTimeout(() => { if (seen && !held && !document.hidden && !live()) picture(); }, 5000);
   };
   v.muted = true; v.defaultMuted = true;
   v.addEventListener('playing', () => { film.classList.add('live'); calm(); face(false); });
