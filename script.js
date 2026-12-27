@@ -2,24 +2,31 @@
 (() => {
   const film = $('.film'), v = film.querySelector('video'), hold = film.querySelector('.hold'), net = navigator.connection || {};
   let seen = true, held = still.matches || net.saveData || /2g/.test(net.effectiveType || '');
-  const face = () => {
-    const off = v.paused; if (film.classList.contains('held') === off && !hold.hidden) return;
+  let wait = 0;
+  const face = (off = v.paused) => {
+    if (film.classList.contains('held') === off && !hold.hidden) return;
     film.classList.toggle('held', off); hold.hidden = false;
     hold.setAttribute('aria-label', off ? 'Odtwórz film' : 'Zatrzymaj film'); originals.delete(hold); localize(film);
   };
   const go = () => {
     if (held || !seen || document.hidden) { v.pause(); return; }
     if (!v.src) v.src = innerWidth > 760 ? 'video/hero.mp4' : 'video/hero-s.mp4';
-    const p = v.play(); if (p) p.catch(face);
+    const p = v.play(); if (p) p.catch(() => face());
+    // neither started nor refused: offer the button
+    clearTimeout(wait); wait = setTimeout(() => { if (seen && !held && !document.hidden && !film.classList.contains('live')) face(true); }, 3000);
   };
   v.muted = true; v.defaultMuted = true;
   v.addEventListener('playing', () => { film.classList.add('live'); face(); });
-  hold.addEventListener('click', () => { held = !v.paused; go(); face(); });
+  hold.addEventListener('click', () => {
+    const start = film.classList.contains('held'); held = !start;
+    if (start && v.src && v.readyState < 3) v.load();
+    go(); face(!start);
+  });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(film);
   document.addEventListener('visibilitychange', go); addEventListener('pageshow', go);
   still.addEventListener('change', () => { held = still.matches; go(); face(); });
   // refused at first (some phones do): the first touch anywhere is enough
-  const touch = (e) => { if (!held && v.paused && !hold.contains(e.target)) go(); };
+  const touch = (e) => { if (!held && (v.paused || !film.classList.contains('live')) && !hold.contains(e.target)) go(); };
   ['touchend', 'click'].forEach((n) => addEventListener(n, touch, { passive: true }));
   if (held) face(); else go();
 })();
