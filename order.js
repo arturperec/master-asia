@@ -153,7 +153,7 @@ const timesOf = () => {
   const p = plan(), w = say(), span2 = `${clock(p.open)}–${clock(p.close)}`;
   if (when === 'asap' ? !p.asap : !p.all.includes(when)) when = p.asap ? 'asap' : null;
   $('#day').textContent = [p.asap ? w.hours(span2) : w.from(low(dayName(p)), span2), p.asap && mode === 'delivery' && SHOPS[host].eta ? w.eta(SHOPS[host].eta) : ''].join(' ').trim();
-  $('.slots').replaceChildren(...(p.asap ? [radio('when', 'asap', when === 'asap', 'cell first', w.asap)] : []), ...p.all.map((m) => radio('when', m, m === when, 'cell', clock(m))));
+  $('.slots').replaceChildren(...(p.asap ? [radio('when', 'asap', when === 'asap', 'cell soon', w.asap)] : []), ...p.all.map((m) => radio('when', m, m === when, 'cell', clock(m))));
 };
 const place = () => {
   const [street, city] = WHERE[host];

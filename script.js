@@ -1,3 +1,23 @@
+// The film on the first screen. The still picture stays when the guest prefers less motion, saves data, has a slow connection or the browser refuses to play
+(() => {
+  const film = $('.film'), v = film.querySelector('video'), hold = film.querySelector('.hold'), net = navigator.connection || {};
+  if (still.matches || net.saveData || /2g|3g/.test(net.effectiveType || '')) return;
+  let seen = true, held = false;
+  const go = () => { if (seen && !held && !document.hidden) v.play().catch(() => {}); else v.pause(); };
+  v.muted = true;
+  v.addEventListener('playing', () => { film.classList.add('live'); hold.hidden = false; });
+  hold.addEventListener('click', () => {
+    held = !held; film.classList.toggle('held', held); go();
+    hold.setAttribute('aria-label', held ? 'Odtwórz film' : 'Zatrzymaj film'); originals.delete(hold); localize(film);
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (v.src) go(); }).observe(film);
+  document.addEventListener('visibilitychange', () => { if (v.src) go(); });
+  still.addEventListener('change', () => { if (still.matches && !held) hold.click(); });
+  // the page first, then the film
+  const load = () => { v.src = innerWidth > 760 ? 'video/hero.mp4' : 'video/hero-s.mp4'; go(); };
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+})();
+
 // The chosen restaurant decides about the menu, prices, hours and the way of ordering
 let town = Object.hasOwn(TOWNS, recall('town') || '') ? recall('town') : 'mysliborz';
 let shelf = 'Zupy';
