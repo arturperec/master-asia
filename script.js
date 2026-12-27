@@ -1,7 +1,7 @@
 // The film on the first screen. It starts by itself; when the guest prefers less motion, saves data or the browser refuses, the still picture stays with a play button
 (() => {
   const film = $('.film'), v = film.querySelector('video'), hold = film.querySelector('.hold'), net = navigator.connection || {};
-  let seen = true, held = still.matches || net.saveData || /2g|3g/.test(net.effectiveType || '');
+  let seen = true, held = still.matches || net.saveData || /2g/.test(net.effectiveType || '');
   const face = () => {
     const off = v.paused; if (film.classList.contains('held') === off && !hold.hidden) return;
     film.classList.toggle('held', off); hold.hidden = false;
