@@ -417,3 +417,13 @@ html:not([lang=pl]) .ma .n{white-space:nowrap}
 .ma .film::after{background:linear-gradient(var(--night),rgba(13,12,10,0) 26%)}
 .ma .hold{right:calc(var(--e) - 14px);bottom:18px}
 }
+
+/* The order: the way back to the menu stays in sight */
+.ma .pay .back,.ma[data-view=bag] .side2 .only-s{position:sticky;top:68px;z-index:3;display:block;width:auto;margin-inline:calc(-1*var(--in,0px)) calc(-1*var(--out,0px));padding:8px var(--out,0px) 8px var(--in,0px);border:0;background:var(--ivory);line-height:44px}
+.ma .side2 .only-s{background:var(--night)!important}
+
+/* The film waits for the guest: a clear play button in the middle */
+.ma .held:not(.live) .hold{inset:0;margin:auto;width:72px;height:72px;border:1px solid var(--gold);border-radius:50%;background:rgba(13,12,10,.55);color:var(--gold);opacity:1}
+.ma .held:not(.live) .hold svg{width:20px;height:20px;margin-left:3px}
+@container ma (min-width:1001px){.ma .held:not(.live) .hold{left:30%;bottom:60px}}
+@container ma (max-width:1000px){.ma .hold{bottom:auto;top:calc(100% - 92px)}.ma .held:not(.live) .hold{top:0;bottom:0}}

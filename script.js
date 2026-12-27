@@ -1,21 +1,27 @@
-// The film on the first screen. The still picture stays when the guest prefers less motion, saves data, has a slow connection or the browser refuses to play
+// The film on the first screen. It starts by itself; when the guest prefers less motion, saves data or the browser refuses, the still picture stays with a play button
 (() => {
   const film = $('.film'), v = film.querySelector('video'), hold = film.querySelector('.hold'), net = navigator.connection || {};
-  if (still.matches || net.saveData || /2g|3g/.test(net.effectiveType || '')) return;
-  let seen = true, held = false;
-  const go = () => { if (seen && !held && !document.hidden) v.play().catch(() => {}); else v.pause(); };
-  v.muted = true;
-  v.addEventListener('playing', () => { film.classList.add('live'); hold.hidden = false; });
-  hold.addEventListener('click', () => {
-    held = !held; film.classList.toggle('held', held); go();
-    hold.setAttribute('aria-label', held ? 'Odtwórz film' : 'Zatrzymaj film'); originals.delete(hold); localize(film);
-  });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (v.src) go(); }).observe(film);
-  document.addEventListener('visibilitychange', () => { if (v.src) go(); });
-  still.addEventListener('change', () => { if (still.matches && !held) hold.click(); });
-  // the page first, then the film
-  const load = () => { v.src = innerWidth > 760 ? 'video/hero.mp4' : 'video/hero-s.mp4'; go(); };
-  if (document.readyState === 'complete') load(); else addEventListener('load', load);
+  let seen = true, held = still.matches || net.saveData || /2g|3g/.test(net.effectiveType || '');
+  const face = () => {
+    const off = v.paused; if (film.classList.contains('held') === off && !hold.hidden) return;
+    film.classList.toggle('held', off); hold.hidden = false;
+    hold.setAttribute('aria-label', off ? 'Odtwórz film' : 'Zatrzymaj film'); originals.delete(hold); localize(film);
+  };
+  const go = () => {
+    if (held || !seen || document.hidden) { v.pause(); return; }
+    if (!v.src) v.src = innerWidth > 760 ? 'video/hero.mp4' : 'video/hero-s.mp4';
+    const p = v.play(); if (p) p.catch(face);
+  };
+  v.muted = true; v.defaultMuted = true;
+  v.addEventListener('playing', () => { film.classList.add('live'); face(); });
+  hold.addEventListener('click', () => { held = !v.paused; go(); face(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(film);
+  document.addEventListener('visibilitychange', go); addEventListener('pageshow', go);
+  still.addEventListener('change', () => { held = still.matches; go(); face(); });
+  // refused at first (some phones do): the first touch anywhere is enough
+  const touch = (e) => { if (!held && v.paused && !hold.contains(e.target)) go(); };
+  ['touchend', 'click'].forEach((n) => addEventListener(n, touch, { passive: true }));
+  if (held) face(); else go();
 })();
 
 // The chosen restaurant decides about the menu, prices, hours and the way of ordering
