@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zamów online, Master Asia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="icon" href="img/logo-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/logo-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="img/logo-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+// English and German: wait for the translation, so the Polish text never flashes first
+(function (root) {
+  var to = new URLSearchParams(location.search).get('lang');
+  try { to = to || localStorage.getItem('lang'); } catch (e) {}
+  if (to !== 'en' && to !== 'de') return;
+  root.classList.add('wait'); setTimeout(function () { root.classList.remove('wait'); }, 3000);
+})(document.documentElement);
+</script>
+</head>
+<body>
+<div class="ma table" id="top" data-view="menu">
+
+<header class="bar">
+<div class="dark strip">
+<div class="w nav">
+<a class="logo" href="index.html" aria-label="Master Asia, strona główna" style="width: 74px"><img src="img/logo-gold.webp" alt="Master Asia" width="568" height="600"></a>
+<span class="here on" aria-hidden="true">Zamów online</span>
+<a class="n" href="index.html#menu"><span class="t">Menu</span></a><a class="n" href="index.html#zamow"><span class="t">Zamówienia</span></a><a class="n" href="index.html#o-nas"><span class="t">O nas</span></a><a class="n" href="index.html#opinie"><span class="t">Opinie</span></a><a class="n" href="index.html#restauracje"><span class="t">Restauracje</span></a><a class="n res" href="rezerwacja.html"><span class="t">Rezerwacja</span></a>
+<div class="lang" data-own>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="f-pl" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v10H0z"></path><path fill="#dc143c" d="M0 10h30v10H0z"></path></symbol><symbol id="f-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"></path></clipPath><path fill="#012169" d="M0 0h60v30H0z"></path><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"></path><path stroke="#c8102e" stroke-width="4" clip-path="url(#uk)" d="M0 0l60 30M60 0L0 30"></path><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"></path><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"></path></symbol><symbol id="f-de" viewBox="0 0 30 20"><path d="M0 0h30v7H0z"></path><path fill="#d00" d="M0 6.667h30v7H0z"></path><path fill="#ffce00" d="M0 13.333h30V20H0z"></path></symbol></svg>
+<button class="flag" type="button" aria-expanded="false" aria-controls="langs" aria-label="Język: polski"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-pl"></use></svg></button>
+<ul id="langs" hidden><li><button type="button" lang="pl"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-pl"></use></svg>Polski</button></li><li><button type="button" lang="en"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-en"></use></svg>English</button></li><li><button type="button" lang="de"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-de"></use></svg>Deutsch</button></li></ul>
+</div>
+<a class="btn call" href="zamowienie.html" aria-current="page" aria-label="Zamów jedzenie"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"></path></svg><span class="t">Zamów</span></a>
+<button class="burger" aria-label="Otwórz menu" aria-expanded="false"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h26M0 13h26"></path></svg></button>
+</div>
+</div>
+<nav class="sheet" id="sheet" hidden aria-label="Menu mobilne">
+<button style="align-self: flex-end; min-height: 48px; font: 500 16px 'Be Vietnam Pro', sans-serif">Zamknij</button>
+<a href="index.html#menu">Menu</a><a href="index.html#zamow">Zamówienia</a><a href="index.html#o-nas">O nas</a><a href="index.html#opinie">Opinie</a><a href="index.html#restauracje">Restauracje</a><a href="rezerwacja.html">Rezerwacja</a>
+</nav>
+</header>
+
+<main class="buy">
+<div class="shop paper">
+<div class="choose">
+<h1>Zamów online</h1>
+<fieldset class="pair"><legend class="vh">Restauracja</legend><div class="places2"></div>
+<p class="hint">W&nbsp;Dębnie zamówisz telefonicznie: <a class="link" href="tel:+48785348805">785&nbsp;348&nbsp;805</a></p></fieldset>
+<nav class="jump" aria-label="Kategorie dań"></nav>
+<div class="list"></div>
+</div>
+<a class="btn f tobag" href="#koszyk" data-own hidden></a>
+
+<form class="pay" id="pay" novalidate>
+<a class="link back" href="#menu">Wróć do menu</a>
+<h1>Dostawa i&nbsp;płatność</h1>
+<fieldset class="when2"><legend>Na kiedy</legend><p class="hint" id="day" data-own></p><div class="slots" data-own></div><p class="err" id="e-when" hidden>Wybierz godzinę.</p></fieldset>
+<fieldset class="you to"><legend>Adres dostawy</legend>
+<div class="field "><label for="street">Ulica</label><input id="street" name="street" autocomplete="address-line1" required aria-describedby="e-street"><p class="err" id="e-street" hidden>Wpisz ulicę.</p></div><div class="field "><label for="house">Numer domu i&nbsp;mieszkania</label><input id="house" name="house" autocomplete="address-line2" required aria-describedby="e-house"><p class="err" id="e-house" hidden>Wpisz numer domu.</p></div><div class="field all"><label for="city">Miejscowość</label><input id="city" name="city" autocomplete="address-level2" required aria-describedby="e-city"><p class="err" id="e-city" hidden>Wpisz miejscowość.</p></div>
+</fieldset>
+<div class="you from2"><p class="lab all">Odbiór w&nbsp;restauracji</p><p class="all pick" data-own></p></div>
+<fieldset class="you"><legend>Twoje dane</legend>
+<div class="field all"><label for="name">Imię i&nbsp;nazwisko</label><input id="name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Wpisz imię i&nbsp;nazwisko.</p></div><div class="field "><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel" required aria-describedby="e-tel"><p class="err" id="e-tel" hidden>Wpisz numer telefonu, co najmniej 9&nbsp;cyfr.</p></div><div class="field "><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email" hidden>Wpisz adres e-mail, na przykład anna@example.com.</p></div>
+<div class="field all"><label for="info">Uwagi do zamówienia <span>(nieobowiązkowo)</span></label><textarea id="info" name="info" rows="1"></textarea></div>
+<label class="agree all"><input type="checkbox" name="invoice" aria-controls="nip-box"><i aria-hidden="true"></i><span>Potrzebuję faktury</span></label>
+<div class="all" id="nip-box" hidden><div class="field "><label for="nip">NIP</label><input id="nip" name="nip" inputmode="numeric" aria-describedby="e-nip"><p class="err" id="e-nip" hidden>Wpisz 10&nbsp;cyfr numeru NIP.</p></div></div>
+</fieldset>
+<fieldset class="ways3"><legend>Płatność</legend><div class="methods"></div><p class="err" id="e-method" hidden>Wybierz sposób płatności.</p></fieldset>
+<fieldset class="tip"><legend>Napiwek dla zespołu</legend><div class="tips" data-own></div></fieldset>
+<div class="you last"><div class="field all"><label for="code">Kod kuponu <span>(nieobowiązkowo)</span></label><input id="code" name="code" autocomplete="off"></div>
+<label class="agree all"><input type="checkbox" name="news"><i aria-hidden="true"></i><span>Chcę otrzymywać oferty specjalne i&nbsp;promocje</span></label></div>
+</form>
+
+<div class="done" tabindex="-1">
+<h1>Zamówienie wysłane</h1>
+<p>Dziękujemy. Zabieramy się do gotowania.</p>
+<dl class="what" data-own></dl>
+<p class="change"><span>Pytania do zamówienia? Zadzwoń:</span> <a class="link" href=""></a></p>
+<div class="go"><a class="btn f" href="index.html">Strona główna</a></div>
+</div>
+</div>
+
+<aside class="dark side2" aria-label="Twoje zamówienie"><div class="stay2">
+<a class="link back only-s" href="#menu">Wróć do menu</a>
+<h2>Twoje zamówienie</h2>
+<fieldset class="mode"><legend class="vh">Sposób odbioru</legend></fieldset>
+<ul class="lines" data-own></ul>
+<p class="empty">Wybierz dania z&nbsp;menu, a&nbsp;pojawią się tutaj.</p>
+<div class="pl bowl"><img src="img/night/padthai-krewetki.webp" alt="Pad thai z krewetkami" width="1300" height="709"></div>
+<div class="sums"><dl data-own aria-live="polite"></dl><p class="need" data-own></p>
+<a class="btn f topay" href="#kasa">Przejdź do kasy</a>
+<button class="btn f send2" type="submit" form="pay">Zamów i&nbsp;zapłać</button>
+<p class="law">Zamawiając, akceptujesz <a class="link" href="https://www.masterasia.pl/terms">regulamin</a> i&nbsp;<a class="link" href="https://www.masterasia.pl/privacy-policy">politykę prywatności</a>.</p></div>
+</div></aside>
+
+<dialog class="opt" aria-labelledby="opt-name"><form method="dialog" novalidate>
+<button class="shut" type="button" aria-label="Zamknij"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17"></path></svg></button>
+<h2 id="opt-name" data-own></h2>
+<fieldset><legend>Makaron</legend><div class="noodles"></div><p class="err" id="e-noodle" hidden>Wybierz makaron.</p></fieldset>
+<fieldset><legend>Sos</legend><div class="sauces"></div></fieldset>
+<button class="btn f" type="submit" data-own></button>
+</form></dialog>
+</main>
+
+<footer class="dark low">
+<div class="w">
+<div class="row"><a class="logo" href="index.html" aria-label="Master Asia, strona główna"><img src="img/logo-gold.webp" alt="" width="568" height="600"></a>
+<div class="ways2"><a class="link" href="index.html#menu">Menu</a><a class="link" href="rezerwacja.html">Rezerwacja</a><a class="link" href="index.html#restauracje">Restauracje</a></div>
+<p>© 2026 Master Asia, dawniej „Pod Lipą”</p></div>
+<p class="maker"><span class="t">Twórca strony:</span> <a href="https://www.linkedin.com/in/arturperec/" target="_blank" rel="noopener author"><span class="t">Artur Pereć</span></a></p>
+</div>
+</footer>
+</div>
+<script src="menu.js"></script>
+<script src="lang.js"></script>
+<script src="shell.js"></script>
+<script src="forms.js"></script>
+<script src="order.js"></script>
+</body>
+</html>

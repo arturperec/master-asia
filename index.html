@@ -3,17 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Master Asia, kuchnia wietnamska, tajska i chińska</title>
+<title>Master Asia, kuchnia azjatycka: Dębno, Myślibórz, Chojna</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#7a1013">
+<meta name="theme-color" content="#0d0c0a">
 <link rel="icon" href="img/logo-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="img/logo-64.png" sizes="64x64" type="image/png">
 <link rel="icon" href="img/logo-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preload" href="fonts/TenorSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/TenorSans-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/BeVietnamPro-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -30,120 +26,107 @@
 <div class="ma" id="top">
 
 <header class="bar">
-<div class="red strip">
+<div class="dark strip">
 <div class="w nav">
 <i class="ink" aria-hidden="true"></i>
-<a class="logo" href="#top" aria-label="Master Asia, strona główna" style="width: 74px"><img src="img/logo.webp" alt="Master Asia" width="568" height="600"></a>
+<a class="logo" href="#top" aria-label="Master Asia, strona główna" style="width: 74px"><img src="img/logo-gold.webp" alt="Master Asia" width="568" height="600"></a>
 <span class="here" aria-hidden="true"></span>
-<a class="n" href="#menu"><span class="t">Menu</span></a><a class="n" href="#o-nas"><span class="t">O nas</span></a><a class="n" href="#opinie"><span class="t">Opinie</span></a><a class="n" href="#restauracje"><span class="t">Restauracje</span></a>
+<a class="n" href="#menu"><span class="t">Menu</span></a><a class="n" href="#zamow"><span class="t">Zamówienia</span></a><a class="n" href="#o-nas"><span class="t">O nas</span></a><a class="n" href="#opinie"><span class="t">Opinie</span></a><a class="n" href="#restauracje"><span class="t">Restauracje</span></a><a class="n res" href="rezerwacja.html"><span class="t">Rezerwacja</span></a>
 <div class="lang" data-own>
 <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="f-pl" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v10H0z"></path><path fill="#dc143c" d="M0 10h30v10H0z"></path></symbol><symbol id="f-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"></path></clipPath><path fill="#012169" d="M0 0h60v30H0z"></path><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"></path><path stroke="#c8102e" stroke-width="4" clip-path="url(#uk)" d="M0 0l60 30M60 0L0 30"></path><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"></path><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"></path></symbol><symbol id="f-de" viewBox="0 0 30 20"><path d="M0 0h30v7H0z"></path><path fill="#d00" d="M0 6.667h30v7H0z"></path><path fill="#ffce00" d="M0 13.333h30V20H0z"></path></symbol></svg>
 <button class="flag" type="button" aria-expanded="false" aria-controls="langs" aria-label="Język: polski"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-pl"></use></svg></button>
 <ul id="langs" hidden><li><button type="button" lang="pl"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-pl"></use></svg>Polski</button></li><li><button type="button" lang="en"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-en"></use></svg>English</button></li><li><button type="button" lang="de"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#f-de"></use></svg>Deutsch</button></li></ul>
 </div>
-<a class="btn call" href="#restauracje" aria-label="Zadzwoń" style="min-height: 48px; padding: 0 24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg><span class="t">Zadzwoń</span></a>
+<a class="btn call" href="zamowienie.html" aria-label="Zamów jedzenie"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"></path></svg><span class="t">Zamów</span></a>
 <button class="burger" aria-label="Otwórz menu" aria-expanded="false"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h26M0 13h26"></path></svg></button>
 </div>
 </div>
 <nav class="sheet" id="sheet" hidden aria-label="Menu mobilne">
 <button style="align-self: flex-end; min-height: 48px; font: 500 16px 'Be Vietnam Pro', sans-serif">Zamknij</button>
-<a href="#menu">Menu</a><a href="#o-nas">O nas</a><a href="#opinie">Opinie</a><a href="#restauracje">Restauracje</a>
+<a href="#menu">Menu</a><a href="#zamow">Zamówienia</a><a href="#o-nas">O nas</a><a href="#opinie">Opinie</a><a href="#restauracje">Restauracje</a><a href="rezerwacja.html">Rezerwacja</a>
 </nav>
 </header>
 
-<section class="red hero" style="z-index: 2">
-<div class="w" style="padding-top: clamp(40px, 4cqw, 60px); text-align: center">
-<h1><span class="t">Smaki Azji<br>prosto z&nbsp;woka</span></h1>
-<p style="margin: 22px auto 0; max-width: 720px; text-wrap: balance; font-size: clamp(17px, 1.4cqw, 20px)"><span class="t">Kuchnia wietnamska, tajska i chińska w&nbsp;Dębnie, Myśliborzu i&nbsp;Chojnie.</span></p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px"><a class="btn f" href="#menu"><span class="t">Zobacz menu</span></a><a class="btn" href="#restauracje"><span class="t">Zarezerwuj stolik</span></a></div>
+<section class="dark hero" id="start">
+<div class="w first">
+<div class="say">
+<h1>Smak Azji w&nbsp;trzech miastach</h1>
+<p>Kuchnia wietnamska, chińska, tajska i&nbsp;japońska. Zjedz u&nbsp;nas albo zamów do domu.</p>
+<div class="go"><a class="btn f" href="#zamow">Zamów jedzenie</a><a class="btn" href="#menu">Zobacz menu</a></div>
 </div>
-<div class="table" style="position: relative; display: flow-root; margin-top: clamp(36px, 3.4cqw, 56px)">
-<div class="pl side" style="position: absolute; width: 45cqw; left: -20cqw; top: -4cqw"><img src="img/padthai.webp" alt="Pad thai z kurczakiem" width="1038" height="620"></div>
-<div class="pl side" style="position: absolute; width: 40cqw; right: -16cqw; top: -6cqw"><img src="img/wonton.webp" alt="Zupa won ton" width="859" height="550"></div>
-<div class="pl mid" style="width: min(60cqw, 1020px); margin: 0 auto calc(-1 * min(14cqw, 200px)); left: 0"><img src="img/krewetki.webp" fetchpriority="high" alt="Makaron chiński z krewetkami" width="1023" height="610"></div>
+<div class="pl duck"><img src="img/night/hero.webp" srcset="img/night/hero-s.webp 1000w, img/night/hero.webp 1900w" sizes="(max-width: 760px) 136vw, 1500px" fetchpriority="high" alt="Pad thai z kaczką" width="1900" height="1011"></div>
 </div>
+<div class="w"><div class="towns wide" role="group" aria-label="Wybierz restaurację"></div></div>
 </section>
 
-<section style="padding: calc(min(14cqw, 200px) + clamp(72px, 8cqw, 120px)) 0 clamp(64px, 7cqw, 110px)">
-<div class="w" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(24px, 3cqw, 48px)">
-<h2><span class="t">Prosto z naszej kuchni</span></h2>
-<div class="hideS" style="display: flex; gap: 10px"><button class="arr" aria-label="Poprzednie danie"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 7H2M8 1L2 7l6 6"></path></svg></button><button class="arr" aria-label="Następne danie"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"></path></svg></button></div>
-</div>
+<section class="dark plates">
+<div class="w top"><h2>Dania z&nbsp;naszej kuchni</h2><div class="hideS arrows"><button class="arr" type="button" aria-label="Poprzednie danie"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 7H2M8 1L2 7l6 6"></path></svg></button><button class="arr" type="button" aria-label="Następne danie"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"></path></svg></button></div></div>
 <ul class="rail" tabindex="0" aria-label="Zdjęcia dań">
-
-<li><div class="pl"><img src="img/udon.webp" alt="Udon z wieprzowiną" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Udon z wieprzowiną</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">38&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/ryz.webp" alt="Ryż smażony z kurczakiem" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Ryż smażony z kurczakiem</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">38&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/wolowina.webp" alt="Makaron chiński z wołowiną" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z wołowiną</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">45&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/kurczak.webp" alt="Makaron chiński z kurczakiem" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z kurczakiem</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">36&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/wonton.webp" alt="Won ton" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Won ton</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">20&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/sajgonki.webp" alt="Sajgonki, 3 sztuki" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Sajgonki, 3 sztuki</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">21&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/padthai.webp" alt="Pad thai z kurczakiem" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Pad thai z kurczakiem</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">37&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/krewetki.webp" alt="Makaron chiński z krewetkami" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z krewetkami</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">43&nbsp;zł</span></span></div></li>
-
-<li><div class="pl"><img src="img/wieprzowina.webp" alt="Makaron chiński z wieprzowiną" width="1040" height="620"></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; margin-top: 34px; font-size: 19px"><h3 style="font-size: 24px; line-height: 1.3"><span class="t">Makaron chiński z wieprzowiną</span></h3><span style="white-space: nowrap; line-height: 31px"><span class="t">36&nbsp;zł</span></span></div></li>
-
+<li data-dish="kaczka-chrupiaca"><div class="pl"><img src="img/night/kaczka-chrupiaca.webp" alt="Kaczka w chrupiącej panierce" width="1300" height="797" decoding="async"></div><h3>Kaczka w chrupiącej panierce</h3><p class="price"></p></li>
+<li data-dish="padthai-krewetki"><div class="pl"><img src="img/night/padthai-krewetki.webp" alt="Pad thai z krewetkami" width="1300" height="709" decoding="async"></div><h3>Pad thai z krewetkami</h3><p class="price"></p></li>
+<li data-dish="curry"><div class="pl"><img src="img/night/curry.webp" alt="Kurczak czerwone curry" width="1300" height="860" decoding="async"></div><h3>Kurczak czerwone curry</h3><p class="price"></p></li>
+<li data-dish="pierogi"><div class="pl"><img src="img/night/pierogi.webp" alt="Pierogi po wietnamsku" width="1300" height="1185" decoding="async"></div><h3>Pierogi po wietnamsku</h3><p class="price"></p></li>
+<li data-dish="udon-kurczak"><div class="pl"><img src="img/night/udon-kurczak.webp" alt="Udon z kurczakiem" width="1300" height="764" decoding="async"></div><h3>Udon z kurczakiem</h3><p class="price"></p></li>
+<li data-dish="wonton"><div class="pl"><img src="img/wonton.webp" alt="Zupa won ton" width="856" height="551" decoding="async"></div><h3>Zupa won ton</h3><p class="price"></p></li>
+<li data-dish="udko"><div class="pl"><img src="img/night/udko.webp" alt="Udko z kurczaka bez kości" width="1300" height="536" decoding="async"></div><h3>Udko z kurczaka bez kości</h3><p class="price"></p></li>
+<li data-dish="krewetki"><div class="pl"><img src="img/night/krewetki.webp" alt="Makaron chiński z krewetkami" width="1023" height="610" decoding="async"></div><h3>Makaron chiński z krewetkami</h3><p class="price"></p></li>
+<li data-dish="ryz"><div class="pl"><img src="img/night/ryz.webp" alt="Ryż smażony z kurczakiem" width="1040" height="620" decoding="async"></div><h3>Ryż smażony z kurczakiem</h3><p class="price"></p></li>
+<li data-dish="sajgonki"><div class="pl"><img src="img/night/sajgonki.webp" alt="Sajgonki, 3 sztuki" width="1005" height="590" decoding="async"></div><h3>Sajgonki, 3 sztuki</h3><p class="price"></p></li>
 </ul>
 </section>
 
-<section id="menu" style="padding: clamp(48px, 5cqw, 80px) 0 clamp(80px, 9cqw, 140px)">
+<section id="menu" class="card">
 <div class="w">
-<h2 style="margin-bottom: clamp(28px, 4cqw, 60px)"><span class="t">Nasza karta</span></h2>
-<div>
-<div class="cats" role="group" aria-label="Kategorie dań">
-<button class="cat" aria-pressed="true"><span class="t">Zupy</span></button><button class="cat" aria-pressed="false"><span class="t">Makarony chińskie</span></button><button class="cat" aria-pressed="false"><span class="t">Makarony sojowe</span></button><button class="cat" aria-pressed="false"><span class="t">Makaron udon</span></button><button class="cat" aria-pressed="false"><span class="t">Makaron pad thai</span></button><button class="cat" aria-pressed="false"><span class="t">Box</span></button><button class="cat" aria-pressed="false"><span class="t">Dania z wieprzowiny</span></button><button class="cat" aria-pressed="false"><span class="t">Żeberka</span></button><button class="cat" aria-pressed="false"><span class="t">Dania z drobiu</span></button><button class="cat" aria-pressed="false"><span class="t">Dania z wołowiny</span></button><button class="cat" aria-pressed="false"><span class="t">Kaczka</span></button><button class="cat" aria-pressed="false"><span class="t">Ryż smażony</span></button><button class="cat" aria-pressed="false"><span class="t">Krewetki</span></button><button class="cat" aria-pressed="false"><span class="t">Dorsz</span></button><button class="cat" aria-pressed="false"><span class="t">Przystawki</span></button><button class="cat" aria-pressed="false"><span class="t">Desery</span></button><button class="cat" aria-pressed="false"><span class="t">Dodatki</span></button>
+<div class="top"><h2>Karta dań</h2><div class="towns line" role="group" aria-label="Wybierz restaurację"></div></div>
+<div class="book">
+<div class="cats" role="group" aria-label="Kategorie dań"></div>
+<div class="leaf"><div class="turn">
+<div class="cap"><h3></h3><div class="pl"><img alt="" decoding="async"></div></div>
+<ul class="rows"></ul>
+</div></div>
 </div>
-<div>
-<h3 class="vh">Zupy</h3>
-<ul class="rows">
-<li><div><span class="t" style="font-weight: 500">Pho z kurczakiem</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Bulion, makaron ryżowy, zioła</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">16&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Pho z wołowiną</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Bulion wołowy, makaron ryżowy, zioła</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Pho z kaczką</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Bulion, kaczka, makaron ryżowy</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Won Ton</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Pierożki w aromatycznym bulionie</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Zupa słodko-pikantna</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Klasyk kuchni chińskiej</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">20&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Zupa tajska z kurczakiem</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Mleko kokosowe, trawa cytrynowa</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">23&nbsp;zł</span></span></li><li><div><span class="t" style="font-weight: 500">Zupa tajska z krewetkami</span><br><span class="t" style="font-size: 15px; color: var(--mute)">Mleko kokosowe, krewetki</span></div><span style="white-space: nowrap; font-variant-numeric: tabular-nums"><span class="t">25&nbsp;zł</span></span></li>
-</ul>
-<p style="margin-top: 36px; color: var(--mute)"><span class="t">Zamówienia przyjmujemy telefonicznie i&nbsp;na miejscu.</span></p>
-</div>
-</div>
+<div class="foot"><p class="from-town"></p><a class="btn f order"></a></div>
 </div>
 </section>
 
-<section class="blk" id="o-nas" style="overflow: hidden">
-<div class="w two" style="position: relative; z-index: 1; min-height: clamp(0px, 50cqw, 760px)">
-<div style="padding: clamp(72px, 8cqw, 120px) 0 0; align-self: start">
-<h2 style="max-width: 9em; font-size: clamp(34px, 3.9cqw, 58px)"><span class="t">Znasz nas jako „Pod&nbsp;Lipą”. Teraz&nbsp;Master&nbsp;Asia.</span></h2>
-<p style="margin-top: 28px; max-width: 500px; color: #d2cdca"><span class="t">Zmieniamy nazwę, ale nie kucharzy ani receptur. Od 2021&nbsp;roku kucharze z&nbsp;Wietnamu gotują u&nbsp;nas aromatyczne buliony, kaczkę, krewetki i&nbsp;klasyki z&nbsp;woka.</span></p>
-</div>
-</div>
-<div class="night" style="pointer-events: none"><img src="img/bowl-dark.webp" alt="Zupa won ton w czarnej misce" width="1066" height="870"></div>
-</section>
-
-<section style="overflow: hidden; padding: clamp(80px, 10cqw, 150px) 0">
+<section id="zamow" class="dark ask">
 <div class="w two">
-<div>
-<h2><span class="t">W ogródku, na wynos albo z&nbsp;dostawą</span></h2>
-<p style="margin-top: 28px; max-width: 480px"><span class="t">Box na wynos z&nbsp;makaronem, ryżem albo sajgonką kosztuje 28&nbsp;zł. Na miejscu czekają też dania wegetariańskie, duży wybór herbat, kawa, piwo i&nbsp;wino.</span></p>
-<div style="display: flex; margin-top: 34px"><a class="btn f" href="#restauracje"><span class="t">Zamów telefonicznie</span></a></div>
+<div class="tell">
+<h2>Zamów do domu</h2>
+<div class="towns line" role="group" aria-label="Wybierz restaurację"></div>
+<p class="lead-in"></p>
+<a class="btn f order"></a>
 </div>
-<div class="pl" style="width: 134%"><img src="img/sajgonki.webp" alt="Trzy sajgonki z sosem słodko-kwaśnym" width="1005" height="590"></div>
+<div class="pl"><img src="img/night/kaczka.webp" loading="lazy" alt="Kaczka z ryżem i surówką" width="1700" height="1004"></div>
+</div>
+<div class="w"><dl class="facts"></dl></div>
+</section>
+
+<section class="deals">
+<div class="w offer">
+<h2>W&nbsp;Chojnie zamówisz taniej</h2>
+<ul>
+<li><b>10%</b><p>zniżki na pierwsze zamówienie online. Kod przyjdzie SMS-em.</p></li>
+<li><b>0&nbsp;zł</b><p>za dostawę, gdy zamówienie kosztuje co najmniej 150&nbsp;zł.</p></li>
+<li><b>10&nbsp;zł</b><p>w&nbsp;kuponie po pięciu zamówieniach online. Potrzebna jest zgoda marketingowa.</p></li>
+</ul>
+<div class="foot"><p>Promocje nie łączą się.</p><a class="link" href="https://www.masterasia.pl/promocje">Zasady promocji</a></div>
 </div>
 </section>
 
-<div class="brk"><i><img src="img/seal.webp" alt="" width="84" height="84"></i></div>
+<section class="dark" id="o-nas">
+<div class="w two">
+<div class="who-we">
+<h2>Dawniej Pod&nbsp;Lipą, dziś Master&nbsp;Asia</h2>
+<p>Zmieniliśmy nazwę, ale nie kucharzy ani receptur. Od&nbsp;2021&nbsp;roku kucharze z&nbsp;Wietnamu gotują u&nbsp;nas aromatyczne buliony, kaczkę, krewetki i&nbsp;klasyki z&nbsp;woka.</p>
+<p>Na miejscu czekają też dania wegetariańskie, duży wybór herbat, kawa, piwo i&nbsp;wino. Latem zapraszamy do ogródka.</p>
+</div>
+</div>
+<div class="night"><img src="img/bowl-dark.webp" loading="lazy" alt="Zupa won ton w czarnej misce" width="1066" height="870"></div>
+</section>
 
 <section id="opinie" style="padding: clamp(80px, 9cqw, 140px) 0">
-<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><linearGradient id="st47" gradientUnits="userSpaceOnUse" x1="0" x2="118" y1="0" y2="0"><stop offset="0.9407" stop-color="#f0a500"></stop><stop offset="0.9407" stop-color="#e3dedb"></stop></linearGradient><linearGradient id="st98" gradientUnits="userSpaceOnUse" x1="0" x2="118" y1="0" y2="0"><stop offset="0.9746" stop-color="#f0a500"></stop><stop offset="0.9746" stop-color="#e3dedb"></stop></linearGradient>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><linearGradient id="st47" gradientUnits="userSpaceOnUse" x1="0" x2="118" y1="0" y2="0"><stop offset="0.9407" stop-color="#b8903f"></stop><stop offset="0.9407" stop-color="#ddd3c1"></stop></linearGradient><linearGradient id="st98" gradientUnits="userSpaceOnUse" x1="0" x2="118" y1="0" y2="0"><stop offset="0.9746" stop-color="#b8903f"></stop><stop offset="0.9746" stop-color="#ddd3c1"></stop></linearGradient>
 <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"></path><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"></path></symbol>
 <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="#0866FF" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></symbol></defs></svg>
 <div class="w said">
@@ -163,65 +146,42 @@
 <li><a class="src" href="https://search.google.com/local/reviews?placeid=ChIJcQPnrptHB0cRY5m84zKiU7o"><i class="ic"><svg class="logoG" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-google"></use></svg></i><span class="who"><b><span class="t">Myślibórz</span></b><span class="t">240&nbsp;opinii w&nbsp;Google</span></span><span class="rate"><i class="ic st"><svg viewBox="0 0 118 22" aria-hidden="true"><path fill="url(#st47)" d="M11.0 0.4L13.6 7.4L21.1 7.7L15.3 12.4L17.2 19.6L11.0 15.5L4.8 19.6L6.7 12.4L0.9 7.7L8.4 7.4ZM35.0 0.4L37.6 7.4L45.1 7.7L39.3 12.4L41.2 19.6L35.0 15.5L28.8 19.6L30.7 12.4L24.9 7.7L32.4 7.4ZM59.0 0.4L61.6 7.4L69.1 7.7L63.3 12.4L65.2 19.6L59.0 15.5L52.8 19.6L54.7 12.4L48.9 7.7L56.4 7.4ZM83.0 0.4L85.6 7.4L93.1 7.7L87.3 12.4L89.2 19.6L83.0 15.5L76.8 19.6L78.7 12.4L72.9 7.7L80.4 7.4ZM107.0 0.4L109.6 7.4L117.1 7.7L111.3 12.4L113.2 19.6L107.0 15.5L100.8 19.6L102.7 12.4L96.9 7.7L104.4 7.4Z"></path></svg></i><span class="t">4,7 na 5</span></span></a><a class="link" href="https://search.google.com/local/writereview?placeid=ChIJcQPnrptHB0cRY5m84zKiU7o" aria-label="Napisz opinię w Google: Myślibórz"><span class="t">Napisz opinię</span></a></li>
 <li><a class="src" href="https://search.google.com/local/reviews?placeid=ChIJjSWFg61ZB0cRytdKBOIJ2i8"><i class="ic"><svg class="logoG" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-google"></use></svg></i><span class="who"><b><span class="t">Chojna</span></b><span class="t">287&nbsp;opinii w&nbsp;Google</span></span><span class="rate"><i class="ic st"><svg viewBox="0 0 118 22" aria-hidden="true"><path fill="url(#st47)" d="M11.0 0.4L13.6 7.4L21.1 7.7L15.3 12.4L17.2 19.6L11.0 15.5L4.8 19.6L6.7 12.4L0.9 7.7L8.4 7.4ZM35.0 0.4L37.6 7.4L45.1 7.7L39.3 12.4L41.2 19.6L35.0 15.5L28.8 19.6L30.7 12.4L24.9 7.7L32.4 7.4ZM59.0 0.4L61.6 7.4L69.1 7.7L63.3 12.4L65.2 19.6L59.0 15.5L52.8 19.6L54.7 12.4L48.9 7.7L56.4 7.4ZM83.0 0.4L85.6 7.4L93.1 7.7L87.3 12.4L89.2 19.6L83.0 15.5L76.8 19.6L78.7 12.4L72.9 7.7L80.4 7.4ZM107.0 0.4L109.6 7.4L117.1 7.7L111.3 12.4L113.2 19.6L107.0 15.5L100.8 19.6L102.7 12.4L96.9 7.7L104.4 7.4Z"></path></svg></i><span class="t">4,7 na 5</span></span></a><a class="link" href="https://search.google.com/local/writereview?placeid=ChIJjSWFg61ZB0cRytdKBOIJ2i8" aria-label="Napisz opinię w Google: Chojna"><span class="t">Napisz opinię</span></a></li>
 <li><a class="src" href="https://www.facebook.com/podlipaWietnam/reviews"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"></use></svg></i><span class="who"><b><span class="t">Dębno</span></b><span class="t">61&nbsp;opinii na&nbsp;Facebooku</span></span><span class="rate"><i class="ic st"><svg viewBox="0 0 118 22" aria-hidden="true"><path fill="url(#st98)" d="M11.0 0.4L13.6 7.4L21.1 7.7L15.3 12.4L17.2 19.6L11.0 15.5L4.8 19.6L6.7 12.4L0.9 7.7L8.4 7.4ZM35.0 0.4L37.6 7.4L45.1 7.7L39.3 12.4L41.2 19.6L35.0 15.5L28.8 19.6L30.7 12.4L24.9 7.7L32.4 7.4ZM59.0 0.4L61.6 7.4L69.1 7.7L63.3 12.4L65.2 19.6L59.0 15.5L52.8 19.6L54.7 12.4L48.9 7.7L56.4 7.4ZM83.0 0.4L85.6 7.4L93.1 7.7L87.3 12.4L89.2 19.6L83.0 15.5L76.8 19.6L78.7 12.4L72.9 7.7L80.4 7.4ZM107.0 0.4L109.6 7.4L117.1 7.7L111.3 12.4L113.2 19.6L107.0 15.5L100.8 19.6L102.7 12.4L96.9 7.7L104.4 7.4Z"></path></svg></i><span class="t">98% poleca</span></span></a><a class="link" href="https://www.facebook.com/podlipaWietnam/reviews" aria-label="Napisz opinię w Facebook: Dębno"><span class="t">Napisz opinię</span></a></li>
+<li><a class="src" href="https://www.masterasia.pl/opinie"><i class="ic seal"><img src="img/logo-64.png" alt="" width="64" height="64"></i><span class="who"><b><span class="t">Zamówienia online</span></b><span class="t">Myślibórz i&nbsp;Chojna</span></span><span class="rate"><span class="t">99,2% zadowolonych</span></span></a><a class="link" href="https://www.masterasia.pl/opinie"><span class="t">Zobacz opinie</span></a></li>
 </ul>
 </div>
 </section>
 
-<div class="brk"><i><img src="img/seal.webp" alt="" width="84" height="84"></i></div>
-
-<section id="restauracje" style="padding: clamp(80px, 9cqw, 140px) 0">
+<section id="restauracje" class="dark">
 <div class="w">
-<h2><span class="t">Nasze restauracje</span></h2>
-<p style="margin-top: 20px; max-width: 560px"><span class="t">Zadzwoń, żeby zarezerwować stolik lub zamówić jedzenie. Codziennie od 11:00 do 21:00, w&nbsp;soboty do 22:00.</span></p>
-<div class="three" style="margin-top: clamp(44px, 5cqw, 80px)">
-
-<div>
-<h3 style="font-size: clamp(34px, 3.2cqw, 46px); line-height: 1.2"><span class="t">Dębno</span></h3>
-<p style="margin-top: 12px; color: var(--mute)"><span class="t">ul. Adama Mickiewicza 14A</span><br><span class="t">74-400 Dębno</span></p>
-<p style="margin-top: 26px; font-size: 27px; line-height: 44px; font-variant-numeric: tabular-nums"><a href="tel:+48785348805" class="link" style="display: inline-block; line-height: 44px"><span class="t">785&nbsp;348&nbsp;805</span></a></p>
-<p style="margin-top: 14px"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Master%20Asia%2C%20ul.%20Adama%20Mickiewicza%2014A%2C%2074-400%20D%C4%99bno" style="display: inline-block; line-height: 44px"><span class="t">Wyznacz trasę</span></a></p>
-</div>
-
-<div>
-<h3 style="font-size: clamp(34px, 3.2cqw, 46px); line-height: 1.2"><span class="t">Myślibórz</span></h3>
-<p style="margin-top: 12px; color: var(--mute)"><span class="t">ul. Bohaterów Warszawy 10</span><br><span class="t">74-300 Myślibórz</span></p>
-<p style="margin-top: 26px; font-size: 27px; line-height: 44px; font-variant-numeric: tabular-nums"><a href="tel:+48602744733" class="link" style="display: inline-block; line-height: 44px"><span class="t">602&nbsp;744&nbsp;733</span></a></p>
-<p style="margin-top: 14px"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Master%20Asia%2C%20ul.%20Bohater%C3%B3w%20Warszawy%2010%2C%2074-300%20My%C5%9Blib%C3%B3rz" style="display: inline-block; line-height: 44px"><span class="t">Wyznacz trasę</span></a></p>
-</div>
-
-<div>
-<h3 style="font-size: clamp(34px, 3.2cqw, 46px); line-height: 1.2"><span class="t">Chojna</span></h3>
-<p style="margin-top: 12px; color: var(--mute)"><span class="t">ul. Żółkiewskiego 4</span><br><span class="t">74-500 Chojna</span></p>
-<p style="margin-top: 26px; font-size: 27px; line-height: 44px; font-variant-numeric: tabular-nums"><a href="tel:+48661294148" class="link" style="display: inline-block; line-height: 44px"><span class="t">661&nbsp;294&nbsp;148</span></a></p>
-<p style="margin-top: 14px"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Master%20Asia%2C%20ul.%20%C5%BB%C3%B3%C5%82kiewskiego%204%2C%2074-500%20Chojna" style="display: inline-block; line-height: 44px"><span class="t">Wyznacz trasę</span></a></p>
-</div>
-
-</div>
+<div class="top"><h2>Nasze restauracje</h2><p>Stolik w&nbsp;Myśliborzu i&nbsp;Chojnie zarezerwujesz online, a&nbsp;potwierdzenie dostaniesz w&nbsp;ciągu 24&nbsp;godzin. W&nbsp;Dębnie wystarczy telefon.</p></div>
+<div class="three places"></div>
 </div>
 </section>
 
-<section aria-label="Instagram">
-<div class="w" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 40px"><h2><span class="t">Nowości na Instagramie</span></h2><a class="btn" href="https://www.instagram.com/masterasia_mysliborz/" style="flex: 0 1 auto"><span class="t">@masterasia_mysliborz</span></a></div>
+<section class="dark near" aria-label="Instagram">
+<div class="w top"><h2>Na Instagramie</h2><div class="go"><a class="btn" href="https://www.instagram.com/masterasia_mysliborz/">@masterasia_mysliborz</a><a class="btn" href="https://www.instagram.com/masterasiachojna/">@masterasiachojna</a></div></div>
 <div class="four">
-<div class="sq"><img src="img/m-krewetki.webp" alt="Krewetki z woka z bliska" width="720" height="720"></div><div class="sq"><img src="img/m-padthai.webp" alt="Pad thai z orzechami z bliska" width="720" height="720"></div><div class="sq"><img src="img/m-sajgonki.webp" alt="Chrupiące sajgonki z bliska" width="720" height="720"></div><div class="sq"><img src="img/m-kurczak.webp" alt="Makaron z kurczakiem i sezamem z bliska" width="720" height="720"></div>
+<div class="sq"><img src="img/z-kaczka.webp" loading="lazy" alt="Chrupiąca kaczka z bliska" width="800" height="800"></div><div class="sq"><img src="img/z-padthai.webp" loading="lazy" alt="Pad thai z orzechami z bliska" width="800" height="800"></div><div class="sq"><img src="img/z-curry.webp" loading="lazy" alt="Kurczak curry z bliska" width="800" height="800"></div><div class="sq"><img src="img/z-udko.webp" loading="lazy" alt="Chrupiący kurczak z bliska" width="800" height="800"></div>
 </div>
 </section>
 
-<footer class="red" style="position: relative; overflow: hidden; padding: clamp(72px, 9cqw, 140px) 0 14px">
+<footer class="dark" style="position: relative; overflow: hidden; padding: clamp(72px, 9cqw, 140px) 0 14px">
 <div class="w">
 <p lang="vi" data-own style="font: 300 clamp(46px, 8.6cqw, 132px)/1.12 'Be Vietnam Pro', sans-serif; letter-spacing: -.045em"><span class="t">Chúc ngon miệng</span></p>
 <p style="margin-top: 14px; font-size: 20px"><span class="t">Po wietnamsku: smacznego.</span></p>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 40px; margin-top: clamp(64px, 8cqw, 120px); font-size: 16px">
-<div class="logo" style="width: 96px"><img src="img/logo.webp" alt="Master Asia" width="568" height="600"></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; line-height: 44px"><a class="link" href="#menu"><span class="t">Menu</span></a><a class="link" href="#restauracje"><span class="t">Restauracje</span></a><a class="link" href="https://www.facebook.com/podlipaWietnam/"><span class="t">Facebook</span></a><a class="link" href="https://www.instagram.com/masterasia_mysliborz/"><span class="t">Instagram</span></a></div>
+<div class="logo" style="width: 96px"><img src="img/logo-gold.webp" alt="Master Asia" width="568" height="600"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; line-height: 44px"><a class="link" href="#menu"><span class="t">Menu</span></a><a class="link" href="#zamow"><span class="t">Zamówienia</span></a><a class="link" href="#restauracje"><span class="t">Restauracje</span></a><a class="link" href="rezerwacja.html"><span class="t">Rezerwacja</span></a><a class="link" href="https://www.masterasia.pl/terms"><span class="t">Regulamin zamówień</span></a></div>
 <p style="line-height: 44px"><span class="t">© 2026 Master Asia, dawniej „Pod Lipą”</span></p>
 </div>
 <p class="maker"><span class="t">Twórca strony:</span> <a href="https://www.linkedin.com/in/arturperec/" target="_blank" rel="noopener author"><span class="t">Artur Pereć</span></a></p>
 </div>
 </footer>
 </div>
+<script src="menu.js"></script>
 <script src="reviews.js"></script>
 <script src="lang.js"></script>
+<script src="shell.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

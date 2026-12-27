@@ -1,159 +1,81 @@
-const MENU = {
-"Zupy": [
-  {"name":"Pho z kurczakiem","desc":"Bulion, makaron ryżowy, zioła","price":16},
-  {"name":"Pho z wołowiną","desc":"Bulion wołowy, makaron ryżowy, zioła","price":20},
-  {"name":"Pho z kaczką","desc":"Bulion, kaczka, makaron ryżowy","price":20},
-  {"name":"Won Ton","desc":"Pierożki w aromatycznym bulionie","price":20},
-  {"name":"Zupa słodko-pikantna","desc":"Klasyk kuchni chińskiej","price":20},
-  {"name":"Zupa tajska z kurczakiem","desc":"Mleko kokosowe, trawa cytrynowa","price":23},
-  {"name":"Zupa tajska z krewetkami","desc":"Mleko kokosowe, krewetki","price":25}],
-"Makarony chińskie": [
-  {"name":"Z kurczakiem","desc":"Smażony makaron pszenny z warzywami","price":36},
-  {"name":"Z wieprzowiną","desc":"Smażony makaron pszenny z warzywami","price":36},
-  {"name":"Z wołowiną","desc":"Smażony makaron pszenny z warzywami","price":45},
-  {"name":"Z warzywami","desc":"Smażony makaron pszenny z warzywami","price":35},
-  {"name":"Z krewetkami","desc":"Smażony makaron pszenny z warzywami","price":43},
-  {"name":"Z kaczką","desc":"Smażony makaron pszenny z warzywami","price":46}],
-"Makarony sojowe": [
-  {"name":"Z kurczakiem","desc":"Delikatny, przezroczysty makaron z warzywami","price":36},
-  {"name":"Z wieprzowiną","desc":"Delikatny, przezroczysty makaron z warzywami","price":36},
-  {"name":"Z wołowiną","desc":"Delikatny, przezroczysty makaron z warzywami","price":45},
-  {"name":"Z warzywami","desc":"Delikatny, przezroczysty makaron z warzywami","price":35},
-  {"name":"Z krewetkami","desc":"Delikatny, przezroczysty makaron z warzywami","price":43},
-  {"name":"Z kaczką","desc":"Delikatny, przezroczysty makaron z warzywami","price":46}],
-"Makaron udon": [
-  {"name":"Z kurczakiem","desc":"Grube japońskie kluski pszenne","price":38},
-  {"name":"Z krewetkami po tajsku","desc":"Grube japońskie kluski pszenne","price":53},
-  {"name":"Z wieprzowiną","desc":"Grube japońskie kluski pszenne","price":38},
-  {"name":"Po tajsku z kurczakiem","desc":"Grube japońskie kluski pszenne","price":44},
-  {"name":"Z wołowiną","desc":"Grube japońskie kluski pszenne","price":47},
-  {"name":"Z warzywami","desc":"Grube japońskie kluski pszenne","price":37},
-  {"name":"Z krewetkami","desc":"Grube japońskie kluski pszenne","price":45},
-  {"name":"Z kaczką","desc":"Grube japońskie kluski pszenne","price":48}],
-"Makaron pad thai": [
-  {"name":"Z kurczakiem","desc":"Klasyczny tajski smażony makaron ryżowy","price":37},
-  {"name":"Z wieprzowiną","desc":"Klasyczny tajski smażony makaron ryżowy","price":37},
-  {"name":"Z wołowiną","desc":"Klasyczny tajski smażony makaron ryżowy","price":46},
-  {"name":"Z warzywami","desc":"Klasyczny tajski smażony makaron ryżowy","price":36},
-  {"name":"Z krewetkami","desc":"Klasyczny tajski smażony makaron ryżowy","price":43},
-  {"name":"Z kaczką","desc":"Klasyczny tajski smażony makaron ryżowy","price":47}],
-"Box": [
-  {"name":"Makaron z kurczakiem","desc":"Wygodny box na wynos","price":28},
-  {"name":"Ryż smażony z kurczakiem","desc":"Wygodny box na wynos","price":28},
-  {"name":"Makaron z sajgonką (1 szt.)","desc":"Makaron + sajgonka","price":28}],
-"Dania z wieprzowiny": [
-  {"name":"Wieprzowina po chińsku","desc":"Warzywa, ryż, surówka","price":36},
-  {"name":"Wieprzowina po seczuańsku","desc":"Pieprz seczuański, ostro","price":37},
-  {"name":"Wieprzowina słodko-kwaśna","desc":"Z ananasem i papryką","price":36},
-  {"name":"Wieprzowina po wietnamsku","desc":"Wietnamskie zioła i przyprawy","price":38}],
-"Żeberka": [
-  {"name":"Żeberka po chińsku","desc":"Warzywa, ryż, surówka","price":45},
-  {"name":"Żeberka po seczuańsku","desc":"Ostro, pieprz seczuański","price":45}],
-"Dania z drobiu": [
-  {"name":"Kurczak po chińsku","desc":"Warzywa, ryż, surówka","price":36},
-  {"name":"Kurczak chrupiący","desc":"W chrupiącej panierce","price":36},
-  {"name":"Kurczak po seczuańsku","desc":"Ostry, pieprz seczuański","price":37},
-  {"name":"Kurczak po tajsku","desc":"Aromatyczny, z ziołami","price":39},
-  {"name":"Kurczak w cieście","desc":"W lekkim, chrupiącym cieście","price":36},
-  {"name":"Kurczak San Hai","desc":"Specjalność szefa kuchni","price":38},
-  {"name":"Kurczak po wietnamsku","desc":"Wietnamskie zioła i przyprawy","price":38},
-  {"name":"Kurczak słodko-kwaśny","desc":"Z ananasem i papryką","price":36},
-  {"name":"Kurczak słodko-pikantny","desc":"Balans słodyczy i ostrości","price":36},
-  {"name":"Kurczak 5 smaków","desc":"Kompozycja pięciu smaków","price":36},
-  {"name":"Kurczak Dragon","desc":"Pikantny, z chili i imbirem","price":40},
-  {"name":"Kurczak curry","desc":"Żółte, zielone lub czerwone, z mlekiem kokosowym","price":36},
-  {"name":"Udko po chińsku","desc":"Warzywa, ryż, surówka","price":38},
-  {"name":"Udko po seczuańsku","desc":"Ostre, pieprz seczuański","price":39},
-  {"name":"Udko po tajsku","desc":"Tajskie zioła i przyprawy","price":41},
-  {"name":"Skrzydełka chrupiące","desc":"Chrupiące skrzydełka w panierce","price":38},
-  {"name":"Skrzydełka Dragon","desc":"Pikantne, w sosie Dragon","price":40},
-  {"name":"Filet chrupiący po tajsku","desc":"Chrupiąca panierka, sos tajski","price":42},
-  {"name":"Filet chrupiący po chińsku","desc":"Sos chiński","price":39},
-  {"name":"Filet chrupiący po seczuańsku","desc":"Ostro","price":40}],
-"Dania z wołowiny": [
-  {"name":"Wołowina po chińsku","desc":"Warzywa, ryż, surówka","price":45},
-  {"name":"Wołowina po seczuańsku","desc":"Pieprz seczuański, ostro","price":46},
-  {"name":"Wołowina słodko-kwaśna","desc":"Z ananasem i papryką","price":45},
-  {"name":"Wołowina po wietnamsku","desc":"Zioła i przyprawy wietnamskie","price":47}],
-"Kaczka": [
-  {"name":"Kaczka po chińsku","desc":"Warzywa, ryż, surówka","price":46},
-  {"name":"Kaczka po seczuańsku","desc":"Ostro, pieprz seczuański","price":47},
-  {"name":"Kaczka chrupiąca","desc":"Chrupiąca panierka","price":49},
-  {"name":"Kaczka słodko-kwaśna","desc":"Z ananasem i papryką","price":46},
-  {"name":"Kaczka po wietnamsku","desc":"Wietnamskie zioła","price":48}],
-"Ryż smażony": [
-  {"name":"Z kurczakiem","desc":"Z groszkiem i warzywami","price":38},
-  {"name":"Z wieprzowiną","desc":"Z groszkiem i warzywami","price":38},
-  {"name":"Z wołowiną","desc":"Z groszkiem i warzywami","price":47},
-  {"name":"Z warzywami","desc":"Z groszkiem i warzywami","price":37},
-  {"name":"Z krewetkami","desc":"Z groszkiem i warzywami","price":45},
-  {"name":"Z kaczką","desc":"Z groszkiem i warzywami","price":48}],
-"Krewetki": [
-  {"name":"Krewetki chrupiące","desc":"Tempura, sos słodko-pikantny","price":44},
-  {"name":"Krewetki po chińsku","desc":"Warzywa, ryż","price":43},
-  {"name":"Krewetki po seczuańsku","desc":"Ostro, pieprz seczuański","price":44},
-  {"name":"Krewetki po wietnamsku","desc":"Zioła wietnamskie","price":45},
-  {"name":"Krewetki po tajsku","desc":"Tajskie zioła i przyprawy","price":46},
-  {"name":"Krewetki chrupiące po tajsku","desc":"Chrupiące, sos tajski","price":49},
-  {"name":"Krewetki chrupiące po chińsku","desc":"Chrupiące, sos chiński","price":47}],
-"Dorsz": [
-  {"name":"Dorsz po chińsku","desc":"Warzywa, ryż, surówka","price":42},
-  {"name":"Dorsz po seczuańsku","desc":"Ostro, pieprz seczuański","price":43},
-  {"name":"Dorsz po tajsku","desc":"Tajskie zioła i przyprawy","price":45},
-  {"name":"Dorsz 5 smaków","desc":"Kompozycja pięciu smaków","price":42},
-  {"name":"Dorsz Dragon","desc":"Pikantny, wyrazisty","price":45}],
-"Przystawki": [
-  {"name":"Frytki","desc":"Klasyczne, złociste","price":10},
-  {"name":"Frytki po wietnamsku","desc":"Z ziołami i sosem","price":16},
-  {"name":"Sajgonki (3 szt.)","desc":"Chrupiące roladki, sos słodko-kwaśny","price":21},
-  {"name":"Zestaw sajgonek","desc":"Większa porcja sajgonek","price":25},
-  {"name":"Pierogi po wietnamsku","desc":"Nadziewane wieprzowiną i warzywami","price":20}],
-"Desery": [
-  {"name":"Banan w cieście","desc":"Na ciepło, chrupiący","price":21},
-  {"name":"Ananas w cieście","desc":"Na ciepło, chrupiący","price":21}],
-"Dodatki": [
-  {"name":"Ryż","desc":"Porcja białego ryżu","price":4},
-  {"name":"Ryż smażony na jajku","desc":"Porcja","price":6},
-  {"name":"Makaron chiński","desc":"Porcja","price":6},
-  {"name":"Udon","desc":"Porcja","price":10},
-  {"name":"Makaron sojowy","desc":"Porcja","price":6},
-  {"name":"Pad thai","desc":"Porcja","price":6},
-  {"name":"Sos","desc":"Dodatkowy sos","price":3},
-  {"name":"Pojemnik","desc":"Opakowanie na wynos","price":2},
-  {"name":"Surówka","desc":"Świeża surówka","price":5}]
-};
-const $ = (s) => document.querySelector(s), page = $('.ma');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+// The chosen restaurant decides about the menu, prices, hours and the way of ordering
+let town = Object.hasOwn(TOWNS, recall('town') || '') ? recall('town') : 'mysliborz';
+let shelf = 'Zupy';
+const dishes = (cat) => MENU[cat].items.filter((d) => d[TOWNS[town].price] !== null);
 
-// Menu categories: old rows fade out, height glides, new rows fade in
-const rows = $('.rows'), panel = rows.parentNode, cats = [...document.querySelectorAll('.cat')];
-cats.forEach((c) => { c.dataset.key = c.textContent.trim(); }); // the Polish name is the key to MENU
-const span = (text, css) => { const s = document.createElement('span'); s.className = 't'; s.textContent = text; if (css) s.style.cssText = css; return s; };
-const row = (r) => {
-  const li = document.createElement('li'), d = document.createElement('div'), p = document.createElement('span');
-  d.append(span(r.name, 'font-weight:500'), document.createElement('br'), span(r.desc, 'font-size:15px;color:var(--mute)'));
-  p.style.cssText = 'white-space:nowrap;font-variant-numeric:tabular-nums'; p.append(span(r.price + '\u00a0zł'));
-  li.append(d, p); return li;
+$$('.towns').forEach((box) => Object.entries(TOWNS).forEach(([key, t]) => {
+  const b = make('button', '', make('b', '', t.name)); b.type = 'button'; b.dataset.town = key;
+  if (box.classList.contains('wide')) b.append(make('span', '', make('span', '', 'Dziś'), ' ', make('span', 'zl', t.open[today])), make('span', 'how', t.online ? 'Zamówienia online' : 'Zamówienia przez telefon'));
+  b.addEventListener('click', () => choose(key)); box.append(b);
+}));
+
+// Menu: the old page fades out, the height glides, the new one fades in
+const leaf = $('.leaf'), sheetOf = $('.turn'), cats = $('.cats');
+const row = ([name, desc, , , size, more]) => {
+  const far = TOWNS[town].online, d = make('div', '', make('b', '', span(name)));
+  if (far && size) d.append(make('small', '', span(size)));
+  d.append(make('p', '', span((far && more) || desc))); return d;
+};
+const fill = () => {
+  const m = MENU[shelf], img = $('.cap img'), pl = $('.cap .pl'), list = dishes(shelf);
+  $('.cap h3').replaceChildren(span(shelf)); pl.hidden = !m.img;
+  if (m.img) { img.width = m.w; img.height = m.h; img.src = `img/${m.img}.webp`; img.alt = m.alt; originals.delete(img); }
+  $('.rows').replaceChildren(...list.map((d) => make('li', '', row(d), make('span', 'zl', zl(d[TOWNS[town].price])))));
+  localize(sheetOf);
+};
+const shelves = () => {
+  cats.replaceChildren(...Object.keys(MENU).filter((c) => dishes(c).length).map((c) => {
+    const b = make('button', 'cat', span(c)); b.type = 'button'; b.setAttribute('aria-pressed', c === shelf);
+    b.addEventListener('click', () => { if (c === shelf) return; shelf = c; [...cats.children].forEach((x) => x.setAttribute('aria-pressed', x === b)); turnPage(); });
+    return b;
+  })); localize(cats);
 };
 let timers = [];
 const later = (fn, ms) => timers.push(setTimeout(fn, still.matches ? 0 : ms));
-cats.forEach((c) => c.addEventListener('click', () => {
-  if (c.getAttribute('aria-pressed') === 'true') return;
-  const name = c.dataset.key;
-  cats.forEach((x) => x.setAttribute('aria-pressed', x === c));
+const turnPage = () => {
   timers.forEach(clearTimeout); timers = [];
-  rows.style.height = rows.offsetHeight + 'px';
-  rows.classList.add('out');
+  leaf.style.height = leaf.offsetHeight + 'px'; leaf.classList.add('out');
+  // the next photo is ready before it is shown
+  const next = MENU[shelf].img && new Image(); if (next) next.src = `img/${MENU[shelf].img}.webp`;
   later(() => {
-    panel.querySelector('h3').textContent = name; localize(panel.querySelector('h3').parentNode);
-    rows.replaceChildren(...MENU[name].map(row)); localize(rows);
-    const from = rows.offsetHeight;
-    rows.style.height = 'auto'; const to = rows.offsetHeight;
-    rows.style.height = from + 'px'; rows.offsetHeight;
-    rows.style.height = to + 'px'; rows.classList.remove('out');
+    fill(); leaf.style.height = sheetOf.offsetHeight + 'px'; leaf.classList.remove('out');
   }, 200);
-  later(() => { rows.style.height = ''; }, 900);
+  later(() => { leaf.style.height = ''; }, 900);
+};
+
+// Everything else that follows the town
+const fresh = (box, ...inside) => { box.replaceChildren(...inside); localize(box); };
+const follow = () => {
+  const t = TOWNS[town];
+  $$('.towns button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.town === town));
+  $$('.order').forEach((a) => { a.href = t.online ? 'zamowienie.html?miasto=' + town : 'tel:+48' + t.tel.replace(/ /g, ''); fresh(a, t.order); });
+  fresh($('.lead-in'), t.lead); fresh($('.from-town'), t.note);
+  fresh($('.facts'), ...t.facts.map(([name, v]) => make('div', '', make('dt', '', name), make('dd', '', t[v] ? t[v][today] : v))));
+  $$('.rail li').forEach((li) => {
+    const [cat, near, far] = PLATES[li.dataset.dish], name = (t.online && far) || near;
+    fresh(li.querySelector('.price'), zl(MENU[cat].items.find((d) => d[0] === name)[t.price]));
+  });
+};
+const choose = (key) => {
+  if (key === town) return;
+  town = key; remember('town', key);
+  if (!dishes(shelf).length) shelf = 'Zupy';
+  const all = $$('.ask .lead-in, .ask .order, .facts, .rail .price, .foot .order, .from-town');
+  all.forEach((e) => e.classList.add('dim'));
+  $$('.towns button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.town === key));
+  shelves(); turnPage();
+  later(() => { follow(); all.forEach((e) => e.classList.remove('dim')); }, 200);
+};
+
+// Restaurants with the hours of the whole week
+$('.places').append(...Object.entries(TOWNS).map(([key, t]) => {
+  const [street, city, fb] = WHERE[key], tel = 'tel:+48' + t.tel.replace(/ /g, '');
+  const week = make('table', '', make('tbody', '', ...DAYS.map((d, i) => { const tr = make('tr', i === today ? 'now' : '', make('th', '', d), make('td', '', t.open[i])); tr.firstChild.scope = 'row'; return tr; })));
+  const book = t.online ? to('Zarezerwuj stolik', 'rezerwacja.html?miasto=' + key, 'btn') : to('Zadzwoń po stolik', tel, 'btn');
+  return make('div', '', make('h3', '', t.name), make('p', 'street', street, make('br'), city), make('p', 'tel', to(t.tel.replace(/ /g, '\u00a0'), tel)), week, book,
+    make('p', 'ways', to('Wyznacz trasę', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Master Asia, ${street}, ${city}`)), to('Facebook', fb)));
 }));
+shelves(); fill(); follow();
 
 // Dish gallery: arrows, arrow keys and mouse drag share one glide, so quick clicks never restart it
 const rail = $('.rail'), cards = [...rail.children], [prev, next] = document.querySelectorAll('.arr');
@@ -187,33 +109,33 @@ let drag = null;
 rail.addEventListener('pointerdown', (e) => {
   if (e.pointerType !== 'mouse' || e.button) return;
   halt(); drag = { x: e.clientX, from: rail.scrollLeft, px: e.clientX, t: e.timeStamp, v: 0 };
-  rail.setPointerCapture(e.pointerId); rail.classList.add('drag', 'glide');
+  
 });
 rail.addEventListener('pointermove', (e) => {
   if (!drag) return;
+  if (!rail.classList.contains('drag')) { if (Math.abs(e.clientX - drag.x) < 5) return; rail.setPointerCapture(e.pointerId); rail.classList.add('drag', 'glide'); }
   rail.scrollLeft = drag.from + drag.x - e.clientX;
   const dt = e.timeStamp - drag.t;
   if (dt > 0) { drag.v = 0.7 * ((drag.px - e.clientX) / dt) + 0.3 * drag.v; drag.px = e.clientX; drag.t = e.timeStamp; }
 });
 const drop = (e) => {
   if (!drag) return;
+  if (!rail.classList.contains('drag')) { drag = null; return; }
   const v = e.timeStamp - drag.t > 80 ? 0 : drag.v; drag = null; rail.classList.remove('drag');
   const goal = stop(nearest(rail.scrollLeft + v * 260));
   glide(goal); speed = Math.max(-3000, Math.min(3000, v * 1000));
 };
 rail.addEventListener('pointerup', drop); rail.addEventListener('pointercancel', drop);
-addEventListener('resize', ends); ends();
-
-// Top bar gets slim after the first bit of scrolling
-const bar = $('.bar'), slim = () => bar.classList.toggle('slim', scrollY > 24);
-addEventListener('scroll', slim, { passive: true }); slim();
-
-// Phone menu
-const sheet = $('#sheet'), burger = $('.burger');
-const nav = (open) => { sheet.hidden = !open; burger.setAttribute('aria-expanded', open); (open ? sheet.querySelector('button') : burger).focus({ preventScroll: true }); };
-burger.addEventListener('click', () => nav(true));
-sheet.addEventListener('click', (e) => { if (e.target.closest('a,button')) nav(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) nav(false); });
+// The dish in the middle is in full colour, its neighbours wait in the background
+let front = -1;
+const focus = () => { const i = nearest(rail.scrollLeft); if (i === front) return; front = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); };
+rail.addEventListener('scroll', focus, { passive: true });
+cards.forEach((c, i) => c.addEventListener('click', () => { if (!dragged && i !== front) glide(stop(i)); }));
+let dragged = false;
+rail.addEventListener('pointerdown', () => { dragged = false; }); rail.addEventListener('pointermove', (e) => { if (drag && Math.abs(e.clientX - drag.x) > 6) dragged = true; });
+const centre = () => { if (!frame && front >= 0) rail.scrollLeft = stop(front); ends(); };
+new ResizeObserver(centre).observe(rail);
+rail.classList.add('glide'); rail.scrollLeft = stop(1); rail.classList.remove('glide'); focus(); ends();
 
 // Guest quotes from reviews.js, three at a time. The set changes every 7 seconds,
 // except off screen and with reduced motion. Choosing a set by hand stops the rotation.
@@ -273,7 +195,7 @@ setInterval(() => {
 }, 1000);
 
 // The top bar marks the section on screen: one line glides under the links, on phones its name fades in beside the logo
-const links = [...document.querySelectorAll('.nav a.n, .sheet a')], here = $('.here'), ink = $('.ink');
+const links = [...document.querySelectorAll('.nav a.n[href^="#"], .sheet a[href^="#"]')], here = $('.here'), ink = $('.ink');
 const parts = [...new Set(links.map((a) => a.hash))].map((h) => $(h));
 let current, jump = 0, swap = 0;
 let inkX = 0, inkW = 0;
@@ -313,38 +235,14 @@ addEventListener('wheel', letGo, { passive: true }); addEventListener('touchmove
 addEventListener('resize', () => { mark(); show(current, false); });
 document.fonts.ready.then(() => show(current, false));
 
-// Language: the flag shows the language of the page and opens the choice. ?lang=en or ?lang=de opens that version.
-const flag = $('.flag'), langs = $('#langs'), title = document.title;
-const LANGS = { pl: ['Język: polski', ''], en: ['Language: English', 'Translated from Polish'], de: ['Sprache: Deutsch', 'Aus dem Polnischen übersetzt'] };
-const setLang = (to) => {
-  // the section being read stays where it is, although the new text is longer or shorter
+// A new language: the section being read stays where it is, although the new text is longer or shorter
+redraw = (apply) => {
   const at = current && current.getBoundingClientRect().top, root = document.documentElement;
   root.style.overflowAnchor = 'none';
-  lang = to; document.documentElement.lang = to; document.title = tr(title); localize(page);
-  flag.setAttribute('aria-label', LANGS[to][0]); flag.querySelector('use').setAttribute('href', '#f-' + to); $('.note').textContent = LANGS[to][1];
-  langs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.lang === to));
-  rows.style.height = ''; ends();
+  apply();
+  leaf.style.height = ''; ends();
   if (current) scrollBy({ top: current.getBoundingClientRect().top - at, behavior: 'instant' });
   requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
-  mark(); show(current, false); root.classList.remove('wait');
+  mark(); show(current, false);
 };
-// Hovering opens the list and leaving closes it. A click (or tap, or Enter) keeps it open until the next click,
-// a click elsewhere, Escape or a choice.
-let pinned = false, leave = 0;
-const pick = (open, pin = false) => { clearTimeout(leave); pinned = open && pin; langs.hidden = !open; flag.setAttribute('aria-expanded', open); };
-flag.addEventListener('click', () => pick(!pinned, true));
-$('.lang').addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(true, pinned); });
-$('.lang').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pinned) leave = setTimeout(() => pick(false), 180); });
-langs.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  pick(false); flag.focus({ preventScroll: true });
-  if (b.lang === lang) return;
-  try { localStorage.setItem('lang', b.lang); } catch { /* private window: the choice lasts until the page is closed */ }
-  if (document.startViewTransition && !still.matches) document.startViewTransition(() => setLang(b.lang)); else setLang(b.lang);
-});
-addEventListener('pointerdown', (e) => { if (!e.target.closest('.lang')) pick(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !langs.hidden) { pick(false); flag.focus({ preventScroll: true }); } });
-$('.lang').addEventListener('focusout', (e) => { if (e.relatedTarget && !e.relatedTarget.closest('.lang')) pick(false); });
-const saved = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
-const first = new URLSearchParams(location.search).get('lang') || saved();
-setLang(Object.hasOwn(LANGS, first || '') ? first : 'pl');
+startLang();

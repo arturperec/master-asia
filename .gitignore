@@ -1,2 +1,4 @@
 img/original/
 .DS_Store
+.playwright-cli/
+tools/
