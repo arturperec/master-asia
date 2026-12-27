@@ -424,3 +424,15 @@ html:not([lang=pl]) .ma .n{white-space:nowrap}
 
 /* The pause and play button: one size, one place, only the icon changes */
 @container ma (max-width:1000px){.ma .hold{bottom:auto;top:calc(100% - 92px)}}
+
+/* There is more to see: thin arrows and "2 / 10" */
+.ma .flip{display:flex;align-items:center;gap:14px}.ma .nth{min-width:62px;text-align:center;font-size:16px;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ma .by{display:none}
+@container ma (max-width:1000px){.ma .by{display:flex;margin-top:-22px}.ma .leaf{touch-action:pan-y}}
+@container ma (max-width:760px){
+.ma .plates{display:flex;flex-direction:column}.ma .plates .top{display:contents}.ma .plates h2{padding-inline:var(--e)}.ma .plates .rail{order:1}.ma .plates .flip{order:2;align-self:center;margin-top:10px}
+.ma .rail{--c:76cqw;gap:14px}.ma .rail li>*{opacity:.36}.ma .rail .on>*{opacity:1}.ma .rail li:not(.on)>:not(.pl){opacity:0}
+.ma .flip .arr{width:48px;height:48px;border-color:transparent}.ma .plates .arr{color:var(--gold)}.ma .by .arr{color:var(--lac)}
+@media (hover:none){.ma .flip .arr:hover{background:none;color:var(--gold)}.ma .by .arr:hover{color:var(--lac)}}
+.ma .hint li{animation:peek 1.5s cubic-bezier(.45,0,.2,1) .35s}}
+@keyframes peek{0%,100%{transform:none}45%{transform:translateX(-46px)}}

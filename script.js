@@ -104,9 +104,22 @@ const fill = () => {
 const shelves = () => {
   cats.replaceChildren(...Object.keys(MENU).filter((c) => dishes(c).length).map((c) => {
     const b = make('button', 'cat', span(c)); b.type = 'button'; b.setAttribute('aria-pressed', c === shelf);
-    b.addEventListener('click', () => { if (c === shelf) return; shelf = c; [...cats.children].forEach((x) => x.setAttribute('aria-pressed', x === b)); turnPage(); });
+    b.addEventListener('click', () => { if (c !== shelf) openShelf(b, turnPage); });
     return b;
-  })); localize(cats);
+  })); localize(cats); place();
+};
+// The chosen category: marked, brought into view in the row, counted
+const at = () => [...cats.children].findIndex((x) => x.getAttribute('aria-pressed') === 'true');
+const place = () => {
+  const i = at(), n = cats.children.length, b = cats.children[i], [back, on] = $$('.by .arr'); if (!b) return;
+  $('.by .nth').textContent = `${i + 1} / ${n}`; back.disabled = !i; on.disabled = i === n - 1;
+  const r = b.getBoundingClientRect(), c = cats.getBoundingClientRect();
+  cats.scrollBy({ left: r.left - c.left - (c.width - r.width) / 2, behavior: still.matches ? 'instant' : 'smooth' });
+};
+const names = () => Object.keys(MENU).filter((c) => dishes(c).length);
+const openShelf = (b, turn) => {
+  shelf = names()[[...cats.children].indexOf(b)];
+  [...cats.children].forEach((x) => x.setAttribute('aria-pressed', x === b)); place(); turn();
 };
 let timers = [];
 const later = (fn, ms) => timers.push(setTimeout(fn, still.matches ? 0 : ms));
@@ -120,6 +133,44 @@ const turnPage = () => {
   }, 200);
   later(() => { leaf.style.height = ''; }, 900);
 };
+
+// On a phone the menu is swiped like pages: the page follows the finger, the next category comes in from that side
+const leafAway = (d) => {
+  timers.forEach(clearTimeout); timers = [];
+  leaf.style.height = leaf.offsetHeight + 'px'; leaf.classList.remove('out');
+  const next = MENU[shelf].img && new Image(); if (next) next.src = `img/${MENU[shelf].img}.webp`;
+  sheetOf.style.cssText = `transition:transform .2s ease-in,opacity .2s;transform:translateX(${-d * 45}%);opacity:0`;
+  later(() => {
+    fill(); leaf.style.height = sheetOf.offsetHeight + 'px';
+    // deep in a long list: start the next category from its top
+    const top = cats.getBoundingClientRect().top - 84; if (top < -40) scrollBy({ top, behavior: 'instant' });
+    sheetOf.style.cssText = `transition:none;transform:translateX(${d * 30}%);opacity:0`; void sheetOf.offsetWidth;
+    sheetOf.style.cssText = still.matches ? '' : 'transition:transform .45s cubic-bezier(.16,.8,.24,1),opacity .3s';
+  }, 200);
+  later(() => { leaf.style.height = ''; sheetOf.style.cssText = ''; }, 900);
+};
+const leafTo = (d) => { const b = cats.children[at() + d]; if (b) openShelf(b, () => leafAway(d)); return !!b; };
+$$('.by .arr').forEach((b, i) => b.addEventListener('click', () => leafTo(i ? 1 : -1)));
+let flick = null;
+leaf.addEventListener('pointerdown', (e) => {
+  // the edges of the screen belong to the phone's own back gesture
+  if (e.pointerType === 'mouse' || !e.isPrimary || e.clientX < 24 || e.clientX > innerWidth - 24) return;
+  flick = { x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, on: false };
+});
+leaf.addEventListener('pointermove', (e) => {
+  if (!flick) return;
+  const dx = e.clientX - flick.x, dy = e.clientY - flick.y;
+  if (!flick.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { flick = null; return; } if (Math.abs(dx) < 10) return; flick.on = true; }
+  flick.dx = dx; const last = !cats.children[at() - Math.sign(dx)];
+  sheetOf.style.cssText = `transition:none;transform:translateX(${dx * (last ? 0.2 : 0.85)}px);opacity:${1 - Math.min(Math.abs(dx) / leaf.offsetWidth, 1) * (last ? 0.1 : 0.6)}`;
+});
+const lifted = (e) => {
+  if (!flick) return; const { on, dx, t } = flick; flick = null; if (!on) return;
+  const far = Math.abs(dx) > leaf.offsetWidth * 0.25 || (Math.abs(dx) > 30 && Math.abs(dx) / (e.timeStamp - t) > 0.3);
+  if (e.type === 'pointerup' && far && leafTo(dx < 0 ? 1 : -1)) return;
+  sheetOf.style.cssText = 'transition:transform .35s cubic-bezier(.16,.8,.24,1),opacity .3s'; later(() => { sheetOf.style.cssText = ''; }, 380);
+};
+['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, lifted));
 
 // Everything else that follows the town
 const fresh = (box, ...inside) => { box.replaceChildren(...inside); localize(box); };
@@ -206,7 +257,7 @@ const drop = (e) => {
 rail.addEventListener('pointerup', drop); rail.addEventListener('pointercancel', drop);
 // The dish in the middle is in full colour, its neighbours wait in the background
 let front = -1;
-const focus = () => { const i = nearest(rail.scrollLeft); if (i === front) return; front = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); };
+const focus = () => { const i = nearest(rail.scrollLeft); if (i === front) return; front = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); $('.plates .nth').textContent = `${i + 1} / ${cards.length}`; };
 rail.addEventListener('scroll', focus, { passive: true });
 cards.forEach((c, i) => c.addEventListener('click', () => { if (!dragged && i !== front) glide(stop(i)); }));
 let dragged = false;
@@ -214,6 +265,13 @@ rail.addEventListener('pointerdown', () => { dragged = false; }); rail.addEventL
 const centre = () => { if (!frame && front >= 0) rail.scrollLeft = stop(front); ends(); };
 new ResizeObserver(centre).observe(rail);
 rail.classList.add('glide'); rail.scrollLeft = stop(1); rail.classList.remove('glide'); focus(); ends();
+// On a phone, once: the dishes move a little to the side and back, to show that there are more
+const peek = new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return; peek.disconnect();
+  if (innerWidth <= 760 && !still.matches && front === 1) rail.classList.add('hint');
+}, { threshold: 0.7 });
+peek.observe(rail);
+['touchstart', 'pointerdown', 'animationend'].forEach((n) => rail.addEventListener(n, () => rail.classList.remove('hint'), { passive: true }));
 
 // Guest quotes from reviews.js, three at a time. The set changes every 7 seconds,
 // except off screen and with reduced motion. Choosing a set by hand stops the rotation.
