@@ -134,6 +134,18 @@ const turnPage = () => {
   later(() => { leaf.style.height = ''; }, 900);
 };
 
+// Opens the menu at one category, for the assistant's links here and from the other pages (?menu=...&miasto=...#menu)
+const openMenu = (cat, key) => {
+  if (!Object.hasOwn(MENU, cat || '')) return;
+  timers.forEach(clearTimeout); timers = []; leaf.style.height = ''; leaf.classList.remove('out'); sheetOf.style.cssText = '';
+  if (Object.hasOwn(TOWNS, key || '') && key !== town) { town = key; remember('town', key); }
+  $$('.dim').forEach((e) => e.classList.remove('dim'));
+  if (dishes(cat).length) shelf = cat; else if (!dishes(shelf).length) shelf = 'Zupy';
+  shelves(); fill(); follow();
+  const top = () => cats.getBoundingClientRect().top - 92;
+  scrollBy({ top: top(), behavior: still.matches ? 'instant' : 'smooth' });
+};
+
 // On a phone the menu is swiped like pages: the page follows the finger, the next category comes in from that side
 const leafAway = (d) => {
   timers.forEach(clearTimeout); timers = [];
@@ -382,3 +394,5 @@ redraw = (apply) => {
   mark(); show(current, false);
 };
 startLang();
+const wanted = new URLSearchParams(location.search);
+if (wanted.get('menu')) { const go = () => openMenu(wanted.get('menu'), wanted.get('miasto')); if (document.readyState === 'complete') go(); else addEventListener('load', go); }

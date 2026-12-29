@@ -9,7 +9,6 @@ const SHOPS = {
 };
 const BOX = 2, NO_BOX = ['Dodatki', 'Napoje'], PER_BAG = 4; // a box for every dish, a paper bag for every four
 const SAUCES = ['mieszany', 'ostry', 'łagodny'], NOODLES = ['na jajku', 'na sosie sojowym'], WITH_CHOICE = 'Makarony chińskie';
-const ONE = { 'Makarony chińskie': 'Makaron chiński', 'Makarony sojowe': 'Makaron sojowy', 'Makaron pad thai': 'Makaron pad thai', 'Makaron udon': 'Makaron udon', 'Ryż smażony': 'Ryż smażony' };
 
 const SAY = {
   pl: { add: 'Dodaj', less: 'Mniej', more: 'Więcej', box: 'Opakowania', dishes: 'Dania', ship: 'Dostawa', upTo: 'do', sum: 'Razem', noShip: 'Razem bez dostawy', tip: 'Napiwek', none: 'Bez napiwku',

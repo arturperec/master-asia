@@ -1,6 +1,4 @@
 // Shared by the reservation and the order page: dates in Polish time, radio buttons and checked fields
-// Days when the restaurants are closed, from masterasia.pl. New ones have to be added here by hand.
-const CLOSED = ['2026-12-31', '2027-01-01'];
 const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Warsaw' }));
 const at = (y, m, d) => new Date(y, m, d, 12); // noon: a change of the clocks never moves the day
 const iso = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');

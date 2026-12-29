@@ -1,5 +1,5 @@
 // Reservation page. Same rules as the form on masterasia.pl: every quarter of an hour from opening
-// until two hours before closing, 1 to 30 guests, no bookings on the days in CLOSED (forms.js).
+// until two hours before closing, 1 to 30 guests, no bookings on the days in CLOSED (menu.js).
 const LAST = 120, MONTHS = 12; // minutes before closing, months ahead
 
 const slots = (where, d) => {

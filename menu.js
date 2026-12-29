@@ -183,3 +183,8 @@ const TOWNS = {
     note: 'Ceny z zamówień online w Chojnie.',
   },
 };
+
+// Days when Myślibórz and Chojna are closed, from masterasia.pl. New ones have to be added here by hand.
+const CLOSED = ['2026-12-31', '2027-01-01'];
+// The name of one dish from a category whose dishes are listed only as "Z kurczakiem"
+const ONE = { 'Makarony chińskie': 'Makaron chiński', 'Makarony sojowe': 'Makaron sojowy', 'Makaron pad thai': 'Makaron pad thai', 'Makaron udon': 'Makaron udon', 'Ryż smażony': 'Ryż smażony' };
