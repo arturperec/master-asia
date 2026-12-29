@@ -68,11 +68,15 @@ const drawer = (clip, shown) => {
     if (!seen || held || document.hidden || v.currentTime !== last) { last = v.currentTime; stuck = 0; return; }
     if (++stuck >= (v.readyState > 2 || film.classList.contains('live') ? 3 : 10)) swap();
   }, 500);
-  hold.addEventListener('click', () => { held = !film.classList.contains('held'); go(); face(held); });
+  // a tap on the film does the same as the button; if the film isn't moving yet, the tap starts it
+  film.addEventListener('click', (e) => {
+    if (!hold.contains(e.target) && !held && (hold.hidden || (mode === 'film' && v.paused))) { go(); return; }
+    held = !film.classList.contains('held'); go(); face(held);
+  });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(film);
   document.addEventListener('visibilitychange', go); addEventListener('pageshow', go);
   // the first touch anywhere is a permission too
-  ['touchend', 'click'].forEach((n) => addEventListener(n, (e) => { if (mode === 'film' && !held && v.paused && !hold.contains(e.target)) go(); }, { passive: true }));
+  ['touchend', 'click'].forEach((n) => addEventListener(n, (e) => { if (mode === 'film' && !held && v.paused && !film.contains(e.target)) go(); }, { passive: true }));
   if (held) face(true); else go();
 })();
 

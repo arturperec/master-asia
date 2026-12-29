@@ -423,7 +423,8 @@ html:not([lang=pl]) .ma .n{white-space:nowrap}
 .ma .side2 .only-s{background:var(--night)!important}
 
 /* The pause and play button: one size, one place, only the icon changes */
-@container ma (max-width:1000px){.ma .hold{bottom:auto;top:calc(100% - 92px)}}
+@container ma (max-width:1000px){.ma .hold{right:auto;left:calc(var(--e) - 14px);bottom:auto;top:calc(100% - 92px)}}
+.ma .film{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 /* There is more to see: thin arrows and "2 / 10" */
 .ma .flip{display:flex;align-items:center;gap:14px}.ma .nth{min-width:62px;text-align:center;font-size:16px;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
