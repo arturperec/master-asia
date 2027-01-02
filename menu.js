@@ -10,7 +10,7 @@ const MENU = {
     ['Zupa słodko-pikantna', 'Klasyk kuchni chińskiej', 20, 21],
     ['Zupa tajska z kurczakiem', 'Mleko kokosowe, trawa cytrynowa', 23, 23],
     ['Zupa tajska z krewetkami', 'Mleko kokosowe, krewetki', 25, 27]] },
-  'Przystawki': { img: 'pierogi', alt: 'Pierogi po wietnamsku', w: 1300, h: 1185, items: [
+  'Przystawki': { img: 'pierogi', alt: 'Pierogi po wietnamsku', w: 1167, h: 765, items: [
     ['Sajgonki', 'Chrupiące roladki, sos słodko-kwaśny', 21, 22, '3 szt.', 'Wieprzowina, grzyby mun, makaron sojowy, kapusta, marchew'],
     ['Zestaw sajgonek', 'Większa porcja sajgonek', 25, null],
     ['Pierogi po wietnamsku', 'Nadziewane wieprzowiną i warzywami', 20, 22, '5 szt.', 'Wieprzowina, grzyby mun, makaron sojowy, cebula'],
@@ -23,14 +23,14 @@ const MENU = {
     ['Z warzywami', 'Smażony makaron pszenny z warzywami', 35, 37],
     ['Z krewetkami', 'Smażony makaron pszenny z warzywami', 43, 49, '5 szt.'],
     ['Z kaczką', 'Smażony makaron pszenny z warzywami', 46, 49]] },
-  'Makaron pad thai': { img: 'padthai-krewetki', alt: 'Pad thai z krewetkami', w: 1300, h: 709, items: [
+  'Makaron pad thai': { img: 'padthai-krewetki', alt: 'Pad thai z krewetkami', w: 1300, h: 785, items: [
     ['Z kurczakiem', 'Klasyczny tajski smażony makaron ryżowy', 37, 39],
     ['Z wieprzowiną', 'Klasyczny tajski smażony makaron ryżowy', 37, null],
     ['Z wołowiną', 'Klasyczny tajski smażony makaron ryżowy', 46, 49],
     ['Z warzywami', 'Klasyczny tajski smażony makaron ryżowy', 36, null],
     ['Z krewetkami', 'Klasyczny tajski smażony makaron ryżowy', 43, 49],
     ['Z kaczką', 'Klasyczny tajski smażony makaron ryżowy', 47, 49]] },
-  'Makaron udon': { img: 'udon-kurczak', alt: 'Udon z kurczakiem', w: 1300, h: 764, items: [
+  'Makaron udon': { img: 'udon-kurczak', alt: 'Udon z kurczakiem', w: 1300, h: 760, items: [
     ['Z kurczakiem', 'Grube japońskie kluski pszenne', 38, 40],
     ['Z wieprzowiną', 'Grube japońskie kluski pszenne', 38, 40],
     ['Z wołowiną', 'Grube japońskie kluski pszenne', 47, 49],
@@ -39,7 +39,7 @@ const MENU = {
     ['Z kaczką', 'Grube japońskie kluski pszenne', 48, null],
     ['Po tajsku z kurczakiem', 'Grube japońskie kluski pszenne', 44, null],
     ['Z krewetkami po tajsku', 'Grube japońskie kluski pszenne', 53, null]] },
-  'Makarony sojowe': { items: [
+  'Makarony sojowe': { img: 'sojowy-krewetki', alt: 'Makaron sojowy z krewetkami', w: 1300, h: 795, items: [
     ['Z kurczakiem', 'Delikatny, przezroczysty makaron z warzywami', 36, 38],
     ['Z wieprzowiną', 'Delikatny, przezroczysty makaron z warzywami', 36, 38],
     ['Z wołowiną', 'Delikatny, przezroczysty makaron z warzywami', 45, 49],
@@ -53,13 +53,13 @@ const MENU = {
     ['Z warzywami', 'Z groszkiem i warzywami', 37, 38],
     ['Z krewetkami', 'Z groszkiem i warzywami', 45, 49, '5 szt.'],
     ['Z kaczką', 'Z groszkiem i warzywami', 48, null]] },
-  'Kaczka': { img: 'kaczka-chrupiaca', alt: 'Kaczka w chrupiącej panierce', w: 1300, h: 797, items: [
+  'Kaczka': { img: 'kaczka-krojona', alt: 'Kaczka z ryżem i surówką', w: 1300, h: 925, items: [
     ['Kaczka chrupiąca', 'Chrupiąca panierka', 49, 50],
     ['Kaczka po chińsku', 'Warzywa, ryż, surówka', 46, 49],
     ['Kaczka po seczuańsku', 'Ostro, pieprz seczuański', 47, 50],
     ['Kaczka po wietnamsku', 'Wietnamskie zioła', 48, 50],
     ['Kaczka słodko-kwaśna', 'Z ananasem i papryką', 46, 49]] },
-  'Dania z drobiu': { img: 'curry', alt: 'Kurczak curry', w: 1300, h: 860, items: [
+  'Dania z drobiu': { img: 'filet', alt: 'Filet chrupiący z ryżem i surówką', w: 1300, h: 834, items: [
     ['Kurczak po chińsku', 'Warzywa, ryż, surówka', 36, 38],
     ['Kurczak chrupiący', 'W chrupiącej panierce', 36, 38],
     ['Kurczak po seczuańsku', 'Ostry, pieprz seczuański', 37, 40],
@@ -83,12 +83,12 @@ const MENU = {
     ['Filet chrupiący po seczuańsku', 'Ostro', 40, 43],
     ['Skrzydełka chrupiące', 'Chrupiące skrzydełka w panierce', 38, null],
     ['Skrzydełka Dragon', 'Pikantne, w sosie Dragon', 40, null]] },
-  'Dania z wołowiny': { items: [
+  'Dania z wołowiny': { img: 'wolowina', alt: 'Wołowina z warzywami i ryżem', w: 1300, h: 776, items: [
     ['Wołowina po chińsku', 'Warzywa, ryż, surówka', 45, 49],
     ['Wołowina po seczuańsku', 'Pieprz seczuański, ostro', 46, 50],
     ['Wołowina słodko-kwaśna', 'Z ananasem i papryką', 45, 49],
     ['Wołowina po wietnamsku', 'Zioła i przyprawy wietnamskie', 47, 49]] },
-  'Dania z wieprzowiny': { items: [
+  'Dania z wieprzowiny': { img: 'wieprzowina', alt: 'Wieprzowina z warzywami i ryżem', w: 1300, h: 770, items: [
     ['Wieprzowina po chińsku', 'Warzywa, ryż, surówka', 36, 39],
     ['Wieprzowina po seczuańsku', 'Pieprz seczuański, ostro', 37, 41],
     ['Wieprzowina słodko-kwaśna', 'Z ananasem i papryką', 36, 40],
@@ -96,7 +96,7 @@ const MENU = {
   'Żeberka': { items: [
     ['Żeberka po chińsku', 'Warzywa, ryż, surówka', 45, null],
     ['Żeberka po seczuańsku', 'Ostro, pieprz seczuański', 45, null]] },
-  'Krewetki': { items: [
+  'Krewetki': { img: 'krewetki-ryz', alt: 'Krewetki z warzywami i ryżem', w: 1300, h: 882, items: [
     ['Krewetki chrupiące', 'Tempura, sos słodko-pikantny', 44, 49, '5 szt.'],
     ['Krewetki po chińsku', 'Warzywa, ryż', 43, 48, '5 szt.'],
     ['Krewetki po seczuańsku', 'Ostro, pieprz seczuański', 44, 48, '5 szt.'],
@@ -143,7 +143,7 @@ const MENU = {
 const PLATES = {
   'padthai-krewetki': ['Makaron pad thai', 'Z krewetkami'],
   'kaczka-chrupiaca': ['Kaczka', 'Kaczka chrupiąca'],
-  'curry': ['Dania z drobiu', 'Kurczak curry', 'Kurczak czerwone curry'],
+  'filet-tajski': ['Dania z drobiu', 'Filet chrupiący po tajsku'],
   'pierogi': ['Przystawki', 'Pierogi po wietnamsku'],
   'udon-kurczak': ['Makaron udon', 'Z kurczakiem'],
   'wonton': ['Zupy', 'Won Ton'],
